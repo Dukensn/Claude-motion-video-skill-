@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { P } from '../../lib/builder'
 import { LEVELS } from '../../data/schoolPlan'
+import { M, type MatKey } from '../../materials'
 
 /**
  * Modèles 3D réels téléchargés depuis Poly Haven (licence CC0) et optimisés
@@ -17,7 +18,7 @@ export interface Place { x: number; y: number; z: number; face?: number; s?: num
 const UP = new THREE.Vector3(0, 1, 0)
 const KEEP = ['position', 'normal', 'uv']
 
-function Baked({ url, at }: { url: string; at: Place[] }) {
+function Baked({ url, at, mat: over }: { url: string; at: Place[]; mat?: MatKey }) {
   const gltf = useGLTF(url)
   const parts = useMemo(() => {
     gltf.scene.updateMatrixWorld(true)
@@ -26,7 +27,7 @@ function Baked({ url, at }: { url: string; at: Place[] }) {
     gltf.scene.traverse((o) => {
       const mesh = o as THREE.Mesh
       if (!mesh.isMesh) return
-      const mat = mesh.material as THREE.Material
+      const mat = over ? M(over) : (mesh.material as THREE.Material)
       for (const p of at) {
         q.setFromAxisAngle(UP, (p.face ?? -Math.PI / 2) + Math.PI / 2)
         m.compose(P(p.x, p.y, p.z), q, sc.setScalar(p.s ?? 1))
@@ -46,7 +47,7 @@ function Baked({ url, at }: { url: string; at: Place[] }) {
       if (merged) out.push({ mat, geometry: merged })
     })
     return out
-  }, [gltf, at])
+  }, [gltf, at, over])
   useEffect(() => () => parts.forEach((p) => p.geometry.dispose()), [parts])
   return (
     <>
@@ -137,11 +138,42 @@ const PICNIC: Place[] = [
   { x: 25.0, y: 16.0, z: 0, face: E }, { x: 27.6, y: 16.0, z: 0, face: E },
   { x: 25.0, y: 19.0, z: 0, face: E }, { x: 27.6, y: 19.0, z: 0, face: E },
 ]
-const PLANTS: Place[] = [
-  { x: dir[2] - 0.35, y: dir[3] - 0.35, z: z0, s: 2.5 },
-  { x: hall[0] + 0.35, y: hall[1] + 1.2, z: z0 + 1.1, s: 1.6 },
-  ...[room(0, 'classe1'), room(1, 'classe2'), room(1, 'classe3')].map((r, i) => ({ x: r[0] + 4.3, y: r[3] - 0.17, z: (i ? z1 : z0) + 0.7, s: 1.5 })),
+const CLASSES = [room(0, 'classe1'), room(1, 'classe2'), room(1, 'classe3')]
+const zc = (i: number) => (i ? z1 : z0)
+/** plantes d'intérieur réelles (Poly Haven CC0 + Objaverse CC-BY) */
+const PLANT_TALL: Place[] = [{ x: dir[2] - 0.45, y: dir[3] - 0.5, z: z0, face: S }]
+const PLANT_FLOOR: Place[] = [ // grande plante en pot dans un angle de chaque classe + salle des profs
+  ...CLASSES.map((r, i) => ({ x: r[2] - 0.4, y: r[1] + 0.45, z: zc(i) })),
+  { x: prof[0] + 0.4, y: prof[3] - 0.4, z: z1 },
 ]
+const PLANT_SHELF: Place[] = CLASSES.map((r, i) => ({ x: r[0] + 4.4, y: r[3] - 0.17, z: zc(i) + 0.7, s: 0.45 }))
+const PLANT_SMALL: Place[] = [{ x: hall[0] + 0.35, y: hall[1] + 1.2, z: z0 + 1.1, s: 0.55 }, { x: bib[0] + 1.85, y: bib[3] - 0.2, z: z1 + 0.9, s: 0.5 }]
+
+/** sanitaires : mini-WC (siège à ≈ 30 cm) et lavabos suspendus à 62 cm, WC adulte au fond */
+const san = [room(0, 'sanit0'), room(1, 'sanit1')]
+const TOILETS: Place[] = [], SINKS: Place[] = [], TOILET_ADULT: Place[] = [], SINK_ADULT: Place[] = []
+san.forEach(([x0, y0, x1, y1], i) => {
+  const z = zc(i)
+  for (let k = 0; k < 4; k++) TOILETS.push({ x: x0 + 0.3, y: y0 + 1.45 + k * 0.9, z, face: E })
+  for (let k = 0; k < 4; k++) SINKS.push({ x: x1 - 0.26, y: y0 + 1.3 + k * 0.8, z: z + 0.12, face: W })
+  TOILET_ADULT.push({ x: x0 + 0.38, y: y1 - 0.5, z, face: E, s: 1.42 })
+  SINK_ADULT.push({ x: x1 - 0.26, y: y1 - 0.45, z: z + 0.35, face: W })
+})
+
+/** cour : vrais équipements de jeux (Objaverse, CC-BY) */
+const PLAY: Place[] = [{ x: 18.8, y: 6.4, z: 0, face: S, s: 1.15 }]
+const SWINGS: Place[] = [{ x: 26.2, y: 5.0, z: 0, face: S }]
+const SEESAW: Place[] = [{ x: 26.2, y: 7.5, z: 0, face: S }]
+const RIDERS: Place[] = [{ x: 16.2, y: 9.0, z: 0, face: N }, { x: 21.6, y: 9.0, z: 0, face: N + 0.5 }]
+/** bacs plantés (scan lidar réel) le long de la clôture et potager pédagogique */
+const BEDS: Place[] = []
+const bedRow = (x0: number, x1: number, y: number, s = 0.72) => {
+  const w = 1.37 * s, n = Math.max(1, Math.floor((x1 - x0) / (w + 0.05)))
+  const pad = (x1 - x0 - n * w) / (n + 1)
+  for (let i = 0; i < n; i++) BEDS.push({ x: x0 + pad + w / 2 + i * (w + pad), y, z: 0, face: E, s })
+}
+bedRow(0.3, 5.1, 0.65); bedRow(6.9, 9.6, 0.65); bedRow(15.0, 20.0, 0.65); bedRow(21.3, 28.6, 0.65); bedRow(0.3, 4.8, 3.35)
+BEDS.push({ x: 12.6, y: 0.85, z: 0, face: E, s: 1 }, { x: 12.6, y: 1.95, z: 0, face: E, s: 1 })
 
 export function RealFurnitureRdc() {
   return (
@@ -153,7 +185,12 @@ export function RealFurnitureRdc() {
       <Baked url={url('drawer_cabinet')} at={[CABINETS[0], CABINETS[2]]} />
       <Baked url={url('Shelf_01')} at={[SHELVES[0]]} />
       <Baked url={url('plastic_monobloc_chair_01')} at={KID_CHAIRS} />
-      <Baked url={url('potted_plant_04')} at={[PLANTS[0], PLANTS[1], PLANTS[2]]} />
+      <Baked url={url('plant_tall')} at={PLANT_TALL} />
+      <Baked url={url('potted_plant_01')} at={PLANT_FLOOR.slice(0, 1)} />
+      <Baked url={url('plant_pothos')} at={PLANT_SHELF.slice(0, 1)} />
+      <Baked url={url('potted_plant_02')} at={PLANT_SMALL.slice(0, 1)} />
+      <Baked url={url('toilet_kid')} at={[...TOILETS.slice(0, 4), TOILET_ADULT[0]]} mat="ceramic" />
+      <Baked url={url('wall_sink')} at={[...SINKS.slice(0, 4), SINK_ADULT[0]]} mat="ceramic" />
     </>
   )
 }
@@ -169,7 +206,11 @@ export function RealFurnitureR1() {
       <Baked url={url('Sofa_01')} at={SOFAS} />
       <Baked url={url('coffee_table_round_01')} at={ROUND_TABLE} />
       <Baked url={url('dining_chair_02')} at={DINING_CHAIRS} />
-      <Baked url={url('potted_plant_04')} at={[PLANTS[3], PLANTS[4]]} />
+      <Baked url={url('potted_plant_01')} at={PLANT_FLOOR.slice(1)} />
+      <Baked url={url('plant_pothos')} at={PLANT_SHELF.slice(1)} />
+      <Baked url={url('potted_plant_02')} at={PLANT_SMALL.slice(1)} />
+      <Baked url={url('toilet_kid')} at={[...TOILETS.slice(4), TOILET_ADULT[1]]} mat="ceramic" />
+      <Baked url={url('wall_sink')} at={[...SINKS.slice(4), SINK_ADULT[1]]} mat="ceramic" />
     </>
   )
 }
@@ -179,6 +220,11 @@ export function RealFurnitureSite() {
     <>
       <Baked url={url('painted_wooden_bench')} at={BENCHES} />
       <Baked url={url('outdoor_table_chair_set_01')} at={PICNIC} />
+      <Baked url={url('play_structure')} at={PLAY} />
+      <Baked url={url('swing_set')} at={SWINGS} />
+      <Baked url={url('seesaw')} at={SEESAW} />
+      <Baked url={url('spring_ladybug')} at={RIDERS} />
+      <Baked url={url('raised_bed')} at={BEDS} />
     </>
   )
 }

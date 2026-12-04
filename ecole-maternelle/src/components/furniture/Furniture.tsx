@@ -69,14 +69,6 @@ function bookcase(b: Builder, x0: number, y0: number, x1: number, y1: number, z:
   }
 }
 
-function wc(b: Builder, x: number, y: number, z: number, child: boolean, facing: number) {
-  const h = child ? 0.28 : 0.42, r = child ? 0.16 : 0.2
-  b.cyl('ceramic', x, y, z, z + h - 0.04, r * 0.7, r, 16)
-  b.cyl('whiteLam', x, y, z + h - 0.04, z + h, r + 0.01, r + 0.01, 16)
-  const bx = x - Math.cos(facing) * (r + 0.08), by = y - Math.sin(facing) * (r + 0.08)
-  b.boxC('ceramic', bx, by, z + h + 0.15, 0.16, child ? 0.32 : 0.4, child ? 0.3 : 0.4, facing)
-}
-
 // ----------------------------------------------------------------------------- pièces
 
 /** classe de 27 élèves : 4 tables de 6 + 1 table de 3, coin regroupement, tableau, rangements */
@@ -102,9 +94,6 @@ function classroom(b: Builder, r: Rect, z: number, accent: MatKey) {
   bookcase(b, x0 + 3.5, y1 - 0.32, x0 + 5.8, y1 - 0.02, z, 0.7)
   // casiers à doudous près de la porte
   lowShelf(b, x0 + 0.02, y0 + 1.2, x0 + 0.4, y0 + 3.6, z, 1.1)
-  // plantes
-  b.cyl('concrete', x1 - 0.4, y0 + 0.4, z, z + 0.35, 0.18, 0.22)
-  b.blob('leaves', x1 - 0.4, y0 + 0.4, z + 0.65, 0.32, 1.1, 1)
 }
 
 /** sanitaires enfants : 4 mini-WC à cloisons basses, auge de lavabos à 55 cm, WC adulte/PMR */
@@ -123,18 +112,13 @@ function sanitaires(b: Builder, r: Rect, z: number) {
     b.box('steel', x0 + 1.1, y - 0.02, z, x0 + 1.14, y + 0.02, z + 0.15)
   }
   for (let i = 0; i < 4; i++) {
-    const y = first + i * pitch
-    wc(b, x0 + 0.42, y, z, true, 0)
+    const y = first + i * pitch // mini-WC : modèle 3D réel (Models.tsx)
     b.cyl('whiteLam', x0 + 0.04, y + 0.32, z + 0.55, z + 0.67, 0.06, 0.06, 10) // dérouleur
   }
-  // auge de lavabos collective à 0,55 m + 4 robinets + miroir bas
+  // 4 lavabos suspendus à hauteur d'enfant (modèles 3D réels, Models.tsx) + savon + miroir bas
   const ty0 = y0 + 0.9, ty1 = y0 + 4.2
-  b.box('ceramic', x1 - 0.5, ty0, z + 0.4, x1, ty1, z + 0.55)
-  b.box('steel', x1 - 0.48, ty0, z, x1 - 0.44, ty1, z + 0.4)
   for (let i = 0; i < 4; i++) {
     const y = ty0 + 0.4 + i * 0.8
-    b.box('steel', x1 - 0.12, y - 0.03, z + 0.55, x1 - 0.06, y + 0.03, z + 0.72)
-    b.box('steel', x1 - 0.22, y - 0.015, z + 0.68, x1 - 0.06, y + 0.015, z + 0.71)
     b.box('whiteLam', x1 - 0.1, y + 0.25, z + 0.8, x1 - 0.01, y + 0.37, z + 1.0) // savon
   }
   b.box('mirror', x1 - 0.015, ty0, z + 0.78, x1 - 0.005, ty1, z + 1.3)
@@ -144,9 +128,7 @@ function sanitaires(b: Builder, r: Rect, z: number) {
   b.box('plasterInt', x0 + 2.65, yp - 0.05, z, x1, yp + 0.05, z + 2.4)
   b.box('plasterInt', x0, yp - 0.05, z + 2.2, x1, yp + 0.05, z + 2.4)
   b.boxC('whiteLam', x0 + 1.78, yp - 0.42, z + 1.05, 0.04, 0.9, 2.08, 0) // porte ouverte
-  wc(b, x0 + 0.45, y1 - 0.5, z, false, 0)
   b.bar('steel', [x0 + 0.06, y1 - 0.9, z + 0.75], [x0 + 0.06, y1 - 0.15, z + 0.75], 0.018)
-  b.box('ceramic', x1 - 0.45, y1 - 0.7, z + 0.7, x1, y1 - 0.2, z + 0.82)
 }
 
 function buildRdc(b: Builder) {

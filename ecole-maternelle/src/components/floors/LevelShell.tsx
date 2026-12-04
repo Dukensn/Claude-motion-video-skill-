@@ -9,9 +9,9 @@ const ROOM_FLOOR: Record<string, MatKey> = { motricite: 'vinylBlue', profs: 'vin
 
 /** accents de couleur intérieurs : un mur plein (sans porte ni fenêtre) peint par pièce */
 const ACCENT: Record<string, { mat: MatKey; side: 'n' | 's' | 'w' | 'e' }> = {
-  classe1: { mat: 'plasterSage', side: 'n' },
-  classe2: { mat: 'plasterBlue', side: 'n' },
-  classe3: { mat: 'plasterOcre', side: 'n' },
+  classe1: { mat: 'plasterSage', side: 'e' },
+  classe2: { mat: 'plasterBlue', side: 'w' },
+  classe3: { mat: 'plasterOcre', side: 'e' },
   motricite: { mat: 'plasterPink', side: 'w' },
   hall: { mat: 'plasterOcre', side: 'n' },
   cantine: { mat: 'plasterSage', side: 'e' },
@@ -21,7 +21,7 @@ const ACCENT: Record<string, { mat: MatKey; side: 'n' | 's' | 'w' | 'e' }> = {
 export function buildLevel(b: Builder, L: LevelDef) {
   const isRdc = L.id === 'rdc'
   const base = isRdc ? 0 : R1_FLOOR
-  const top = isRdc ? R1_FLOOR : ROOF_TOP
+  const top = isRdc ? R1_FLOOR : ROOF_TOP - 0.035 // sous la membrane du toit (évite les traits blancs)
   for (const w of L.walls) {
     addWall(b, w, {
       base: w.kind === 'ext' ? base : L.floorTop,

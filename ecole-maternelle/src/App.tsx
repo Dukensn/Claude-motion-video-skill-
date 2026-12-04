@@ -8,7 +8,7 @@ import { FutureGhost } from './components/building/Future'
 import { FurnitureR1, FurnitureRdc } from './components/furniture/Furniture'
 import { RealFurnitureR1, RealFurnitureRdc, RealFurnitureSite } from './components/furniture/Models'
 import { Fence, Preau, SiteGround, Stair } from './components/site/Site'
-import { Greenery, Playground } from './components/site/Playground'
+import { Playground } from './components/site/Playground'
 import { Lights } from './components/scene/Lights'
 import { Effects } from './components/scene/Effects'
 import { CameraRig } from './components/scene/CameraRig'
@@ -28,7 +28,6 @@ function School() {
       <Handprints />
       <Mural />
       <Playground />
-      <Greenery />
       <Preau />
       <Stair />
       <RealFurnitureSite />

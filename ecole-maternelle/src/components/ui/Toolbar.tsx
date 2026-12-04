@@ -98,6 +98,9 @@ export function Toolbar() {
                 Le calcul affine l'image pas à pas ; le PNG se télécharge à la fin. Ne bougez pas la vue pendant le rendu.
               </p>
             </section>
+            <a href="/models/CREDITS.md" target="_blank" rel="noreferrer" className="block text-center text-[11px] text-neutral-500 underline">
+              Crédits des modèles 3D (Poly Haven CC0, Objaverse CC-BY)
+            </a>
           </div>
         )}
       </div>

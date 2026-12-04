@@ -24,6 +24,24 @@ const UP = new THREE.Vector3(0, 1, 0)
  * Les UV sont recalculées en mètres (projection « boîte ») : les textures gardent
  * la même échelle sur tous les objets.
  */
+
+/** face d'une boîte dans le repère du plan */
+export type Face = '+x' | '-x' | '+y' | '-y'
+// groupes de THREE.BoxGeometry : +x, -x, +y(haut), -y, +z, -z ; plan +y = three −z
+const FACE_GROUP: Record<Face, number> = { '+x': 0, '-x': 1, '+y': 5, '-y': 4 }
+function dropFaces(g: THREE.BufferGeometry, skip: Face[]) {
+  const drop = new Set(skip.map((f) => FACE_GROUP[f]))
+  const idx = g.getIndex()!
+  const keep: number[] = []
+  g.groups.forEach((gr, i) => {
+    if (drop.has(i)) return
+    for (let k = gr.start; k < gr.start + gr.count; k++) keep.push(idx.getX(k))
+  })
+  g.setIndex(keep)
+  g.clearGroups()
+  return g
+}
+
 export class Builder {
   private groups = new Map<MatKey, THREE.BufferGeometry[]>()
 
@@ -38,10 +56,12 @@ export class Builder {
   }
 
   /** boîte alignée sur les axes, coins opposés en coordonnées du plan */
-  box(mat: MatKey, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number) {
+  /** `skip` : faces (repère du plan) à ne pas générer — faces cachées contre un autre bloc, sources de fines lignes claires */
+  box(mat: MatKey, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, skip?: Face[]) {
     const sx = Math.abs(x1 - x0), sy = Math.abs(y1 - y0), sz = Math.abs(z1 - z0)
     if (sx < 1e-4 || sy < 1e-4 || sz < 1e-4) return this
-    const g = new THREE.BoxGeometry(sx, sz, sy)
+    let g: THREE.BufferGeometry = new THREE.BoxGeometry(sx, sz, sy)
+    if (skip?.length) g = dropFaces(g, skip)
     const c = P((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
     g.translate(c.x, c.y, c.z)
     return this.add(mat, g)

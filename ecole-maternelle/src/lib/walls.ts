@@ -1,4 +1,4 @@
-import type { Builder } from './builder'
+import type { Builder, Face } from './builder'
 import type { MatKey } from '../materials'
 import type { Rect, WallDef } from '../data/schoolPlan'
 
@@ -41,11 +41,14 @@ export function addWall(b: Builder, w: WallDef, o: WallOpts) {
   const mat: MatKey = o.mat ?? (w.kind === 'ext' ? 'plaster' : 'plasterInt')
 
   // boîte dans le repère du mur : a = le long du mur, t = épaisseur
-  const piece = (m: MatKey, A0: number, A1: number, z0: number, z1: number, T0 = t0, T1 = t1) => {
+  const piece = (m: MatKey, A0: number, A1: number, z0: number, z1: number, T0 = t0, T1 = t1, skip?: ('lo' | 'hi')[]) => {
     if (A1 - A0 < 1e-3 || z1 - z0 < 1e-3) return
-    if (alongX) b.box(m, A0, T0, z0, A1, T1, z1)
-    else b.box(m, T0, A0, z0, T1, A1, z1)
+    const sk = skip?.map((e) => ((e === 'lo' ? '-' : '+') + (alongX ? 'x' : 'y')) as Face)
+    if (alongX) b.box(m, A0, T0, z0, A1, T1, z1, sk)
+    else b.box(m, T0, A0, z0, T1, A1, z1, sk)
   }
+  // bouts cachés contre un bloc voisin (on garde ceux des extrémités du mur)
+  const ends = (A0: number, A1: number) => [...(A0 > a0 + 1e-6 ? ['lo' as const] : []), ...(A1 < a1 - 1e-6 ? ['hi' as const] : [])]
 
   // côté extérieur : celui dont le voisin immédiat n'est dans aucune aile
   let outerSign = 0
@@ -63,13 +66,16 @@ export function addWall(b: Builder, w: WallDef, o: WallOpts) {
   for (const op of ops) {
     const s = op.at - op.width / 2, e = op.at + op.width / 2
     const zb = o.floorTop + op.sill, zt = Math.min(o.top - 0.05, o.floorTop + op.sill + op.height)
-    piece(mat, cursor, s, o.base, o.top)
-    piece(mat, s, e, o.base, zb) // allège
-    piece(mat, s, e, zt, o.top) // linteau
+    piece(mat, cursor, s, o.base, o.top, t0, t1, ends(cursor, s)) // trumeau
+    piece(mat, s, e, o.base, zb, t0, t1, ['lo', 'hi']) // allège
+    piece(mat, s, e, zt, o.top, t0, t1, ['lo', 'hi']) // linteau
+    // tableaux (joues de l'ouverture) : seule la face tournée vers la baie est générée
+    piece(mat, s, s + 0.002, zb, zt, t0, t1, ['lo'])
+    piece(mat, e - 0.002, e, zb, zt, t0, t1, ['hi'])
     cursor = e
     fillOpening(b, piece, op.kind, s, e, zb, zt, t0, t1, w.kind === 'ext', outerSign, outerT)
   }
-  piece(mat, cursor, a1, o.base, o.top)
+  piece(mat, cursor, a1, o.base, o.top, t0, t1, ends(cursor, a1))
 
   // bardage (bois / noir) collé sur la face extérieure, entre les ouvertures
   if (w.finish && w.finish !== 'white' && outerSign !== 0) {
