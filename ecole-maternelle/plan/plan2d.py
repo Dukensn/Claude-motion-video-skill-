@@ -11,20 +11,20 @@ GAP = 120       # espace entre les deux plans
 RDC = [
     ("Direction\n4,50 × 4,00", 0.25, 4.25, 4.75, 8.25, "#f6d58e"),
     ("Hall", 4.90, 4.25, 7.25, 8.25, "#e9e4da"),
-    ("Escalier\n1,50 m", 0.25, 8.40, 3.40, 14.35, "#cfd6de"),
-    ("Local\nentretien", 3.55, 8.40, 7.25, 14.35, "#dcdcdc"),
-    ("Cantine / goûter\n5,00 × 4,00", 0.25, 14.75, 5.25, 18.75, "#f3c6a5"),
-    ("Infirm.", 5.40, 14.75, 7.25, 18.75, "#f7dede"),
-    ("Sanitaires enfants\n4 mini-WC + PMR", 0.25, 18.90, 7.25, 21.75, "#bfe0e6"),
+    ("Infirmerie", 0.25, 8.40, 3.40, 12.70, "#f7dede"),
+    ("Local\nentretien", 3.55, 8.40, 7.25, 12.70, "#dcdcdc"),
+    ("Couloir", 0.25, 12.85, 7.25, 14.60, "#efeae0"),
+    ("Cantine\n4,00 × 7,00", 0.25, 14.75, 4.25, 21.75, "#f3c6a5"),
+    ("Sanit.\n4 mini-WC\n+ PMR", 4.40, 14.75, 7.25, 21.75, "#bfe0e6"),
     ("Classe 1\nPetite section\n7,50 × 7,00\n27 élèves", 7.40, 14.75, 14.90, 21.75, "#cfe3c4"),
     ("Salle de\nmotricité / sieste\n7,50 × 7,00", 15.05, 14.75, 22.55, 21.75, "#e3d7ef"),
 ]
 R1 = [
     ("Bibliothèque\n7,00 × 4,00", 0.25, 4.25, 7.25, 8.25, "#e3d7ef"),
-    ("Escalier", 0.25, 8.40, 3.40, 14.35, "#cfd6de"),
-    ("Réserve\nmatériel", 3.55, 8.40, 7.25, 14.35, "#dcdcdc"),
-    ("Salle des\nenseignants\n7,00 × 4,00", 0.25, 14.75, 7.25, 18.75, "#f6d58e"),
-    ("Sanitaires enfants\n4 mini-WC", 0.25, 18.90, 7.25, 21.75, "#bfe0e6"),
+    ("Réserve matériel", 0.25, 8.40, 7.25, 12.70, "#dcdcdc"),
+    ("Couloir", 0.25, 12.85, 7.25, 14.60, "#efeae0"),
+    ("Salle des\nenseignants", 0.25, 14.75, 4.25, 21.75, "#f6d58e"),
+    ("Sanit.\n4 mini-WC", 4.40, 14.75, 7.25, 21.75, "#bfe0e6"),
     ("Classe 3\nGrande section\n7,50 × 7,00\n27 élèves", 7.40, 14.75, 14.90, 21.75, "#cfe3c4"),
     ("Classe 2\nMoyenne section\n7,50 × 7,00\n27 élèves", 15.05, 14.75, 22.55, 21.75, "#cfe3c4"),
 ]
@@ -65,9 +65,9 @@ def level(ox, rooms, title, rdc):
         o.append(rect(ox, 9.5, 0, 30, 12.5, fill="#d7ecc5"))
         o.append(label(ox, "COUR DE RÉCRÉATION\n(sol EPDM + jeux)", 19.5, 6.5, 14, "bold", "#3d6b2a"))
         o.append(rect(ox, 10.0, -0.15, 14.5, 0.15, fill="#222")); o.append(label(ox, "Portail 4,50 m", 12.25, -0.9, 11, "bold"))
-        o.append(rect(ox, 4.0, -0.15, 5.2, 0.15, fill="#666")); o.append(label(ox, "piéton", 4.6, -0.9, 10))
-        o.append(rect(ox, 3.6, 0.15, 5.6, 4.0, fill="#d9cbb3", stroke="#b49a6c", stroke_dasharray="3 3"))
-        o.append(label(ox, "accès\ncouvert", 4.6, 2.0, 9))
+        o.append(rect(ox, 5.5, -0.15, 6.7, 0.15, fill="#666")); o.append(label(ox, "piéton", 6.1, -0.9, 10))
+        o.append(rect(ox, 5.2, 0.15, 7.0, 4.0, fill="#d9cbb3", stroke="#b49a6c", stroke_dasharray="3 3"))
+        o.append(label(ox, "accès\ncouvert", 6.1, 2.0, 9))
     for (n, x0, y0, x1, y1) in FUTURE:
         if rdc:
             o.append(rect(ox, x0, y0, x1, y1, fill="none", stroke="#8e44ad", stroke_width=1.5, stroke_dasharray="7 5"))
@@ -76,6 +76,13 @@ def level(ox, rooms, title, rdc):
     for g in GALLERY: o.append(rect(ox, *g, fill="#f1ede4" if rdc else "#e6eef5", stroke="#999"))
     gx, gy = X(ox, 8.5), Y(8.5)
     o.append(f'<text x="{gx}" y="{gy}" font-size="10" fill="#333" text-anchor="middle" font-family="DejaVu Sans" transform="rotate(-90 {gx} {gy})">{"galerie / préau 2,00 m" if rdc else "coursive 2,00 m · garde-corps 1,20 m"}</text>')
+    # escalier extérieur 1,50 m (2 volées de 11 + palier) dans la cour, arrivée au coin de la coursive
+    o.append(rect(ox, 9.6, 5.1, 11.1, 12.4, fill="#cfd6de", stroke="#333"))
+    for k in range(10):
+        for y in (5.1 + k * 0.29, 9.5 + k * 0.29):
+            o.append(f'<line x1="{X(ox,9.6)}" y1="{Y(y)}" x2="{X(ox,11.1)}" y2="{Y(y)}" stroke="#666" stroke-width="0.7"/>')
+    sx, sy = X(ox, 10.35), Y(8.75)
+    o.append(f'<text x="{sx}" y="{sy}" font-size="9" fill="#222" text-anchor="middle" font-family="DejaVu Sans" transform="rotate(-90 {sx} {sy})">escalier ext. 1,50 m ↑</text>')
     for (n, x0, y0, x1, y1, c) in rooms:
         o.append(rect(ox, x0, y0, x1, y1, fill=c))
         o.append(label(ox, n, (x0 + x1) / 2, (y0 + y1) / 2, 10 if (x1 - x0) > 3 else 9))
