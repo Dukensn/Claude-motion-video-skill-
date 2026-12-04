@@ -7,16 +7,15 @@ import type { MatKey } from '../../materials'
 const FLOOR: Record<FloorFinish, MatKey> = { tile: 'tile', tileWet: 'tileWet', vinyl: 'vinyl', wood: 'woodFloor' }
 const ROOM_FLOOR: Record<string, MatKey> = { motricite: 'vinylBlue', profs: 'vinyl', direction: 'woodFloor' }
 
-/** accents de couleur intérieurs : un mur peint par pièce (ocre, sauge, pastel) */
+/** accents de couleur intérieurs : un mur plein (sans porte ni fenêtre) peint par pièce */
 const ACCENT: Record<string, { mat: MatKey; side: 'n' | 's' | 'w' | 'e' }> = {
   classe1: { mat: 'plasterSage', side: 'n' },
   classe2: { mat: 'plasterBlue', side: 'n' },
   classe3: { mat: 'plasterOcre', side: 'n' },
   motricite: { mat: 'plasterPink', side: 'w' },
-  hall: { mat: 'plasterOcre', side: 'w' },
-  cantine: { mat: 'plasterSage', side: 'w' },
-  biblio: { mat: 'plasterBlue', side: 'w' },
-  direction: { mat: 'plasterSage', side: 'w' },
+  hall: { mat: 'plasterOcre', side: 'n' },
+  cantine: { mat: 'plasterSage', side: 'e' },
+  direction: { mat: 'plasterSage', side: 'n' },
 }
 
 export function buildLevel(b: Builder, L: LevelDef) {

@@ -109,28 +109,28 @@ const win = (at: number, width = 2.2, sill = 0.9, height = 1.6): Opening => ({ a
 const low = (at: number, width = 2.2): Opening => ({ at, width, sill: 0.6, height: 1.9, kind: 'window' })
 const door = (at: number, width = 0.93): Opening => ({ at, width, sill: 0, height: 2.2, kind: 'door' })
 const glass = (at: number, width = 1.8): Opening => ({ at, width, sill: 0, height: 2.5, kind: 'glassdoor' })
-const high = (at: number, width = 2.4): Opening => ({ at, width, sill: 2.2, height: 0.6, kind: 'high' })
+const high = (at: number, width = 2.4, sill = 2.2, height = 0.6): Opening => ({ at, width, sill, height, kind: 'high' })
 
 // murs communs aux deux niveaux
 const extWalls = (rdc: boolean): WallDef[] => [
   // façade de l'aile gauche, côté rue (direction + hall au RDC, bibliothèque à l'étage)
   { rect: [0, 4.0, 7.5, 4.25], kind: 'ext', finish: rdc ? 'white' : 'wood',
     openings: rdc ? [win(2.5, 2.6, 0.9, 1.7), glass(6.1, 1.8)] : [win(2.0, 2.4), win(5.4, 2.4)] },
-  // limite gauche (mitoyenne, aveugle)
-  { rect: [0, 4.0, 0.25, 22], kind: 'ext' },
-  // fond (mitoyen) : impostes hautes pour la ventilation traversante
-  { rect: [0, 21.75, 22.8, 22], kind: 'ext',
-    openings: [high(2.2, 2.0), high(9.4), high(12.9), high(17.0), high(20.5)] },
+  // côté gauche : fenêtres pour chaque pièce (aucun voisin bâti)
+  { rect: [0, 4.0, 0.25, 22], kind: 'ext',
+    openings: [win(6.25, 1.8), win(10.55, 1.6), win(13.7, 1.0), win(16.5, 2.2), win(20.0, 2.2)] },
+  // façade arrière (fond) : pas de fenêtre, sauf une imposte haute pour les sanitaires (aucun autre mur extérieur)
+  { rect: [0, 21.75, 22.8, 22], kind: 'ext', openings: [high(5.8, 2.4, 2.1, 0.9)] },
   // pignon droit de l'aile du fond (côté préau)
-  { rect: [22.55, 14.5, 22.8, 21.75], kind: 'ext', openings: [win(18.25, 2.4)] },
-  // façade de l'aile du fond côté cour : 2 classes, portes + grandes fenêtres basses sécurisées
+  { rect: [22.55, 14.5, 22.8, 21.75], kind: 'ext', openings: [win(16.6, 2.2), win(19.9, 2.2)] },
+  // façade de l'aile du fond côté cour : porte vitrée + 3 baies basses sécurisées par classe
   { rect: [7.25, 14.5, 22.8, 14.75], kind: 'ext',
-    openings: [door(8.3, 1.0), low(10.6), low(13.3), door(15.9, 1.0), low(18.2), low(20.9)] },
+    openings: [glass(8.05, 1.0), low(9.75), low(12.15), low(14.2, 1.0), glass(15.6, 1.0), low(17.3), low(19.7), low(21.85, 1.0)] },
   // façade de l'aile gauche côté cour
   { rect: [7.25, 4.25, 7.5, 14.5], kind: 'ext',
     openings: rdc
       ? [glass(6.25, 1.8), door(10.6, 1.0), win(11.9, 1.0, 1.2, 1.0), door(13.7, 1.2)]
-      : [win(5.3, 1.8), win(7.3, 1.2), door(10.6, 1.0), door(13.7, 1.2)] },
+      : [win(5.3, 1.8), win(7.3, 1.2), door(10.6, 1.0), win(11.9, 1.2), door(13.7, 1.2)] },
 ]
 
 // ---------------------------------------------------------------- niveaux

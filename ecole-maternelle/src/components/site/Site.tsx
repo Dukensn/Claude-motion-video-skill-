@@ -43,24 +43,7 @@ function buildGround(b: Builder) {
   b.box('grass', W, 0, -0.06, 70, 45, -0.02)
   b.box('grass', 0, D, -0.06, W, 45, -0.02)
 
-  // bâtiments voisins (volumes simples, enduits clairs)
-  const house = (x0: number, y0: number, x1: number, y1: number, h: number, m: MatKey) => {
-    b.box(m, x0, y0, 0, x1, y1, h)
-    b.box('concrete', x0 - 0.3, y0 - 0.3, h, x1 + 0.3, y1 + 0.3, h + 0.2)
-    for (let x = x0 + 1.5; x < x1 - 1; x += 3) {
-      for (let z = 1.0; z < h - 1; z += 3.2) b.box('blackAlu', x, y0 - 0.04, z, x + 1.4, y0, z + 1.5)
-    }
-  }
-  house(-19, 3, -1.5, 16, 6.6, 'plasterPink')
-  b.box('plaster', -20, 0, 0, -0.1, 0.2, 1.6) // clôture voisine
-  house(31.5, 5, 46, 18, 9.8, 'plasterBlue')
-  b.box('plaster', 30.1, 0, 0, 50, 0.2, 1.6)
-  house(-6, 26, 14, 34, 7, 'plaster')
-  house(16, 25, 34, 33, 10, 'plasterOcre')
-  // en face
-  house(-25, -27, -5, -17, 7, 'plasterSage')
-  house(-1, -26, 22, -17, 10, 'plaster')
-  house(26, -27, 45, -17, 6.5, 'plasterOcre')
+  // (pas de bâtiments voisins)
 }
 
 // ----------------------------------------------------------------------------- clôture & portails

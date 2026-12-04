@@ -99,14 +99,14 @@ const z0 = LEVELS[0].floorTop, z1 = LEVELS[1].floorTop
 const dir = room(0, 'direction'), bib = room(1, 'biblio'), prof = room(1, 'profs'), cant = room(0, 'cantine'), hall = room(0, 'hall'), inf = room(0, 'infirmerie')
 
 const OFFICE_DESK: Place[] = [{ x: dir[0] + 2.3, y: dir[1] + 1.25, z: z0, face: N }]
-const ARMCHAIR: Place[] = [{ x: dir[0] + 2.3, y: dir[1] + 2.0, z: z0, face: N }]
+const ARMCHAIR: Place[] = [{ x: dir[0] + 2.3, y: dir[1] + 1.95, z: z0, face: S }]
 const CABINETS: Place[] = [
-  { x: dir[0] + 0.3, y: dir[3] - 1.1, z: z0, face: E },
-  { x: prof[0] + 0.3, y: prof[1] + 1.4, z: z1, face: E },
+  { x: dir[0] + 2.6, y: dir[3] - 0.3, z: z0, face: S },
+  { x: prof[2] - 0.3, y: prof[1] + 1.2, z: z1, face: W },
   { x: inf[2] - 0.3, y: inf[1] + 2.2, z: z0, face: W },
 ]
 const SHELVES: Place[] = [
-  { x: dir[0] + 0.15, y: dir[1] + 1.2, z: z0, face: E },
+  { x: dir[0] + 1.0, y: dir[3] - 0.15, z: z0, face: S },
   { x: bib[2] - 1.6, y: bib[3] - 0.15, z: z1, face: S },
   { x: bib[2] - 2.7, y: bib[3] - 0.15, z: z1, face: S },
 ]

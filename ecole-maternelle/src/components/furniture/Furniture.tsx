@@ -222,7 +222,7 @@ function buildRdc(b: Builder) {
     b.box('red', x1 - 1.6, y0 + 4.0, z, x1 - 1.0, y0 + 4.6, z + 0.3)
     for (let k = 0; k < 9; k++) b.box('birch', x0 + 2.2 + k * 0.4, y1 - 0.12, z, x0 + 2.25 + k * 0.4, y1 - 0.05, z + 2.2)
     for (let j = 1; j < 11; j++) b.bar('birch', [x0 + 2.2, y1 - 0.1, z + j * 0.2], [x0 + 5.45, y1 - 0.1, z + j * 0.2], 0.018, 6)
-    for (let k = 0; k < 8; k++) b.box(k % 2 ? 'mattress' : 'sky', x1 - 1.45, y1 - 1.7, z + k * 0.12, x1 - 0.15, y1 - 0.2, z + k * 0.12 + 0.1)
+    for (let k = 0; k < 7; k++) b.box(k % 2 ? 'mattress' : 'sky', x1 - 1.45, y1 - 1.7, z + k * 0.12, x1 - 0.15, y1 - 0.2, z + k * 0.12 + 0.1)
   }
 }
 
@@ -234,7 +234,7 @@ function buildR1(b: Builder) {
   // bibliothèque : rayonnages bas, tapis, poufs, tables rondes
   {
     const [x0, y0, , y1] = room(1, 'biblio')
-    bookcase(b, x0 + 0.02, y0 + 0.3, x0 + 0.32, y1 - 0.3, z, 1.05)
+    bookcase(b, x0 + 0.02, y0 + 0.3, x0 + 0.32, y1 - 0.3, z, 0.85)
     b.cyl('rugBlue', x0 + 2.4, y0 + 2.2, z, z + 0.012, 1.3, 1.3, 32)
     ;(['red', 'yellow', 'green', 'purple', 'orange'] as MatKey[]).forEach((m, i) => {
       const a = (i / 5) * Math.PI * 2
@@ -257,7 +257,6 @@ function buildR1(b: Builder) {
     b.box('whiteLam', x0 + 0.05, y1 - 0.62, z, x1 - 0.05, y1 - 0.02, z + 0.9)
     b.box('concrete', x0 + 0.03, y1 - 0.64, z + 0.9, x1 - 0.03, y1 - 0.02, z + 0.94)
     b.box('whiteLam', x0 + 0.05, y1 - 0.4, z + 1.5, x1 - 0.05, y1 - 0.02, z + 2.2)
-    tallCabinet(b, x0 + 0.02, y0 + 0.3, x0 + 0.45, y0 + 2.4, z, 1.95, 'woodClad')
   }
 }
 
