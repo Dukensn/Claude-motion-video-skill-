@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { grainy, grass, pavers, planks, plaster, speckled, tiles, type TexSet } from './textures'
+import { grainy, speckled, type TexSet } from './textures'
 
 /**
  * Bibliothèque de matériaux PBR (MeshPhysicalMaterial).
@@ -14,6 +14,33 @@ const withTex = (t: TexSet, p: THREE.MeshPhysicalMaterialParameters = {}, normal
   P({ map: t.map, normalMap: t.normalMap, normalScale: new THREE.Vector2(normal, normal), roughnessMap: t.roughnessMap, roughness: 1, ...p })
 
 let texCache: Record<string, TexSet> = {}
+
+// ---------------------------------------------------------------- textures photographiées (Poly Haven, CC0)
+// fichiers dans public/textures/<id>_{diff,nor,rough}.webp ; taille réelle (m) dans SIZES
+const SIZES: Record<string, number> = {
+  white_stucco: 2.0, wood_planks: 1.5, anti_skid_tiles: 1.8, laminate_floor_02: 1.7, rubberized_track: 2.0,
+  asphalt_02: 3.0, concrete_pavement: 1.8, leafy_grass: 2.0, gravel_concrete: 2.12, white_oak_veneer: 0.5,
+  interior_tiles: 1.9, long_white_tiles: 1.27, patterned_concrete_pavers: 1.8,
+}
+const loader = new THREE.TextureLoader()
+const photoCache: Record<string, TexSet> = {}
+function photoTex(id: string, rotate = false): TexSet {
+  const key = id + (rotate ? '@r' : '')
+  if (photoCache[key]) return photoCache[key]
+  const m = SIZES[id] ?? 1
+  const load = (tag: string, srgb: boolean) => {
+    const t = loader.load(`/textures/${id}_${tag}.webp`)
+    t.wrapS = t.wrapT = THREE.RepeatWrapping
+    t.repeat.set(1 / m, 1 / m)
+    t.anisotropy = 8
+    if (rotate) t.rotation = Math.PI / 2
+    if (srgb) t.colorSpace = THREE.SRGBColorSpace
+    return t
+  }
+  return (photoCache[key] = { map: load('diff', true), normalMap: load('nor', false), roughnessMap: load('rough', false) })
+}
+const photo = (id: string, p: THREE.MeshPhysicalMaterialParameters = {}, normal = 1, rotate = false) =>
+  () => withTex(photoTex(id, rotate), p, normal)
 const T = (key: string, make: () => TexSet) => (texCache[key] ??= make())
 
 const plain = (color: string, roughness = 0.6, metalness = 0, extra: THREE.MeshPhysicalMaterialParameters = {}) =>
@@ -21,48 +48,48 @@ const plain = (color: string, roughness = 0.6, metalness = 0, extra: THREE.MeshP
 
 const DEFS = {
   // ---- enveloppe
-  plaster: () => withTex(T('plaster', () => plaster(1, 2)), { color: '#f4f1ea' }, 0.6),
-  plasterInt: () => withTex(T('plaster', () => plaster(1, 2)), { color: '#f7f4ee' }, 0.3),
-  plasterOcre: () => withTex(T('plaster', () => plaster(1, 2)), { color: '#e2b25c' }, 0.6),
-  plasterSage: () => withTex(T('plaster', () => plaster(1, 2)), { color: '#a9bb98' }, 0.6),
-  plasterBlue: () => withTex(T('plaster', () => plaster(1, 2)), { color: '#b9d3e6' }, 0.6),
-  plasterPink: () => withTex(T('plaster', () => plaster(1, 2)), { color: '#f1c7cf' }, 0.6),
-  ceiling: plain('#f6f5f2', 0.95),
-  concrete: () => withTex(T('concrete', () => grainy(2, 21, '#bdbab3', 0.18, 24, 2)), { color: '#ffffff' }),
-  woodClad: () => withTex(T('woodClad', () => planks(1.2, 10, '#b77a45', 5, true, 0.07)), { color: '#ffffff', clearcoat: 0.15, clearcoatRoughness: 0.6 }, 1.2),
+  plaster: photo('white_stucco', { color: '#ffffff' }, 0.8),
+  plasterInt: photo('white_stucco', { color: '#fbf8f2' }, 0.4),
+  plasterOcre: photo('white_stucco', { color: '#e9bb68' }, 0.6),
+  plasterSage: photo('white_stucco', { color: '#b3c4a2' }, 0.6),
+  plasterBlue: photo('white_stucco', { color: '#c0d8ea' }, 0.6),
+  plasterPink: photo('white_stucco', { color: '#f3ccd3' }, 0.6),
+  ceiling: plain('#f6f5f2', 0.95, 0, { emissive: new THREE.Color('#fffaf0'), emissiveIntensity: 0.18 }),
+  concrete: photo('gravel_concrete', { color: '#ffffff' }),
+  woodClad: photo('wood_planks', { color: '#ffffff', clearcoat: 0.15, clearcoatRoughness: 0.6 }, 1.2, true),
   blackAlu: plain('#26282b', 0.38, 0.65),
   blackMatte: plain('#1d1e20', 0.7, 0.2),
   steel: plain('#9aa0a6', 0.35, 0.9),
   glass: () => P({ color: '#ffffff', metalness: 0, roughness: 0.04, transmission: 1, thickness: 0.012, ior: 1.5, transparent: false, attenuationColor: new THREE.Color('#d8efe9'), attenuationDistance: 0.6, specularIntensity: 1 }),
   signBlack: plain('#121314', 0.45, 0.1),
-  roofMembrane: () => withTex(T('gravel', () => grainy(2, 33, '#a8a6a0', 0.35, 64, 5)), { color: '#ffffff' }),
+  roofMembrane: photo('gravel_concrete', { color: '#d8d6d0' }),
   ledPanel: () => P({ color: '#ffffff', emissive: new THREE.Color('#fff6e8'), emissiveIntensity: 2.2, roughness: 0.4 }),
 
   // ---- sols intérieurs
-  tile: () => withTex(T('tile', () => tiles(0.3, 1.2, '#b9b2a6', 3, 0.05)), { color: '#f1ebe1' }),
-  tileWet: () => withTex(T('tileWet', () => tiles(0.2, 1.2, '#9fb3b8', 4, 0.15)), { color: '#e3eef0' }),
-  tileWall: () => withTex(T('tileWall', () => tiles(0.15, 0.9, '#c9d6d8', 6, 0)), { color: '#ffffff', clearcoat: 0.4, clearcoatRoughness: 0.2 }),
+  tile: photo('interior_tiles', { color: new THREE.Color(1.3, 1.27, 1.22) }),
+  tileWet: photo('anti_skid_tiles', { color: new THREE.Color(1.25, 1.35, 1.4) }),
+  tileWall: photo('long_white_tiles', { color: '#ffffff', clearcoat: 0.4, clearcoatRoughness: 0.2 }),
   vinyl: () => withTex(T('vinyl', () => speckled(1.5, 7, 32, 0.12)), { color: '#c9dbb7' }),
   vinylBlue: () => withTex(T('vinyl', () => speckled(1.5, 7, 32, 0.12)), { color: '#b8d0e6' }),
-  woodFloor: () => withTex(T('woodFloor', () => planks(1.2, 8, '#c7955f', 8, false, 0.03)), { color: '#ffffff', clearcoat: 0.3, clearcoatRoughness: 0.35 }),
+  woodFloor: photo('laminate_floor_02', { color: '#ffffff', clearcoat: 0.3, clearcoatRoughness: 0.35 }),
 
   // ---- sols extérieurs
-  epdmRed: () => withTex(T('epdm', () => speckled(1, 11, 64, 0.25)), { color: '#c8553d' }),
+  epdmRed: photo('rubberized_track', { color: '#ffffff' }),
   epdmBlue: () => withTex(T('epdm', () => speckled(1, 11, 64, 0.25)), { color: '#3f7fc4' }),
   epdmGreen: () => withTex(T('epdm', () => speckled(1, 11, 64, 0.25)), { color: '#5c9d4e' }),
   epdmYellow: () => withTex(T('epdm', () => speckled(1, 11, 64, 0.25)), { color: '#e8b739' }),
   epdmSand: () => withTex(T('epdm', () => speckled(1, 11, 64, 0.25)), { color: '#d9c39a' }),
-  pavers: () => withTex(T('pavers', () => pavers(1.6, 13)), { color: '#ffffff' }),
-  asphalt: () => withTex(T('asphalt', () => grainy(3, 17, '#3d3f42', 0.4, 64, 3)), { color: '#ffffff' }),
-  sidewalk: () => withTex(T('sidewalk', () => grainy(3, 19, '#bcb7ad', 0.2, 32, 2, 2)), { color: '#ffffff' }),
-  grass: () => withTex(T('grass', () => grass(2, 23)), { color: '#ffffff' }),
+  pavers: photo('patterned_concrete_pavers', { color: '#ffffff' }),
+  asphalt: photo('asphalt_02', { color: '#ffffff' }),
+  sidewalk: photo('concrete_pavement', { color: '#ffffff' }),
+  grass: photo('leafy_grass', { color: '#ffffff' }),
   soil: () => withTex(T('soil', () => grainy(1, 29, '#5a4331', 0.5, 48, 5)), { color: '#ffffff' }),
   roadLine: plain('#f2f0e6', 0.7),
   curb: plain('#9d9a93', 0.85),
 
   // ---- mobilier
-  birch: () => withTex(T('birch', () => planks(1, 4, '#e2c79c', 41, false, 0.01)), { color: '#ffffff', clearcoat: 0.3, clearcoatRoughness: 0.4 }),
-  wood: () => withTex(T('woodClad', () => planks(1.2, 10, '#b77a45', 5, true, 0.07)), { color: '#ffffff' }),
+  birch: photo('white_oak_veneer', { color: '#ffffff', clearcoat: 0.3, clearcoatRoughness: 0.4 }),
+  wood: photo('wood_planks', { color: '#ffffff' }, 1, true),
   whiteLam: plain('#f3f2ee', 0.45),
   ceramic: plain('#fbfbf9', 0.12, 0, { clearcoat: 0.8, clearcoatRoughness: 0.1 }),
   mirror: plain('#e8eef0', 0.03, 1),

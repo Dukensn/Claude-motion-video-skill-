@@ -71,54 +71,9 @@ function buildPlay(b: Builder) {
   b.box('birch', 14.85, 3.15, 0, 15.0, 5.55, 0.3)
   b.box('epdmSand', 12.55, 3.15, 0, 14.85, 5.55, 0.2)
 
-  // --- bancs (assise bois, piètement noir)
-  const bench = (x: number, y: number, rot: number, len = 1.8) => {
-    b.boxC('birch', x, y, 0.42, len, 0.42, 0.05, rot)
-    b.boxC('birch', x - Math.sin(rot) * 0.2, y + Math.cos(rot) * 0.2, 0.68, len, 0.05, 0.3, rot)
-    for (const t of [-len / 2 + 0.15, len / 2 - 0.15]) b.boxC('blackAlu', x + Math.cos(rot) * t, y + Math.sin(rot) * t, 0.21, 0.06, 0.4, 0.42, rot)
-  }
-  bench(26.0, 10.9, 0)
-  bench(23.0, 10.9, 0)
-  bench(16.0, 11.2, 0)
-  bench(12.0, 1.0, Math.PI)
 }
 
 // ----------------------------------------------------------------------------- végétation
-function palm(b: Builder, x: number, y: number, h: number, seed: number) {
-  // stipe légèrement courbe, en tronçons annelés
-  const segs = 9
-  let px = x, py = y
-  const lean = (seed % 2 ? 1 : -1) * 0.05
-  for (let i = 0; i < segs; i++) {
-    const z0 = (h * i) / segs, z1 = (h * (i + 1)) / segs
-    const nx = px + lean * (i / segs), ny = py + lean * 0.5 * (i / segs)
-    b.cyl('palmTrunk', nx, ny, z0, z1 + 0.02, 0.17 - i * 0.008, 0.155 - i * 0.008, 10)
-    b.cyl('trunk', nx, ny, z1 - 0.03, z1, 0.175 - i * 0.008, 0.175 - i * 0.008, 10)
-    px = nx; py = ny
-  }
-  // palmes : feuilles arquées en deux tronçons
-  const n = 11
-  for (let k = 0; k < n; k++) {
-    const a = (k / n) * Math.PI * 2 + seed
-    const ca = Math.cos(a), sa = Math.sin(a)
-    const L1 = 1.2, L2 = 1.3
-    const droop = 0.25 + (k % 3) * 0.12
-    b.boxC('palm', px + ca * L1 * 0.5, py + sa * L1 * 0.5, h + 0.35, L1, 0.5, 0.02, a, 0, 0.3)
-    b.boxC('palm', px + ca * (L1 + L2 * 0.45), py + sa * (L1 + L2 * 0.45), h + 0.18 - droop * 0.9, L2, 0.42, 0.02, a, 0, -(droop + 0.35))
-  }
-  b.blob('trunk', px, py, h + 0.05, 0.25, 0.8, 1)
-}
-
-function tree(b: Builder, x: number, y: number, h: number, r: number, seed: number) {
-  b.cyl('trunk', x, y, 0, h * 0.55, 0.13, 0.09, 10)
-  const rnd = (k: number) => (Math.sin(seed * 12.9 + k * 78.2) * 43758.5) % 1
-  for (let k = 0; k < 7; k++) {
-    const a = k * 2.4 + seed
-    const d = k === 0 ? 0 : r * 0.55
-    b.blob(k % 2 ? 'leaves' : 'leavesLight', x + Math.cos(a) * d, y + Math.sin(a) * d, h * 0.62 + Math.abs(rnd(k)) * r * 0.6 + (k === 0 ? r * 0.4 : 0), r * (k === 0 ? 0.85 : 0.6), 0.85, 2)
-  }
-}
-
 function planter(b: Builder, x0: number, y0: number, x1: number, y1: number, h = 0.5, plants = true) {
   b.box('concrete', x0, y0, 0, x1, y1, h)
   b.box('soil', x0 + 0.08, y0 + 0.08, 0, x1 - 0.08, y1 - 0.08, h + 0.01)
@@ -133,17 +88,6 @@ function planter(b: Builder, x0: number, y0: number, x1: number, y1: number, h =
 }
 
 function buildGreen(b: Builder) {
-  // palmiers (comme sur la photo) : entrée et long de la clôture
-  palm(b, 1.3, 1.9, 5.6, 1)
-  palm(b, 8.6, 2.0, 6.2, 2)
-  palm(b, 29.3, 0.6, 6.4, 3)
-  palm(b, 29.2, 12.6, 5.8, 4)
-  palm(b, 20.6, 0.9, 5.2, 5)
-  // arbres d'ombrage dans la cour (fosses plantées)
-  planter(b, 12.0, 10.6, 13.2, 11.8, 0.4, false)
-  tree(b, 12.6, 11.2, 5.0, 1.6, 2)
-  planter(b, 28.4, 9.4, 29.6, 10.6, 0.4, false)
-  tree(b, 29.0, 10.0, 4.6, 1.4, 5)
   // jardinières le long de la clôture et devant la façade
   planter(b, 0.3, 0.3, 5.1, 1.0)
   planter(b, 6.9, 0.3, 9.6, 1.0)
@@ -152,14 +96,6 @@ function buildGreen(b: Builder) {
   planter(b, 0.3, 3.0, 4.8, 3.7, 0.45)
   // potager pédagogique
   planter(b, 11.6, 0.6, 13.6, 1.6, 0.6)
-  // arbres hors terrain (rue / voisins)
-  tree(b, -3, -13, 6.5, 2.2, 7)
-  tree(b, 9, -13, 7, 2.4, 8)
-  tree(b, 21, -13, 6.2, 2.1, 9)
-  tree(b, 33, -13, 6.8, 2.3, 10)
-  tree(b, 26, 27, 7.5, 2.8, 11)
-  tree(b, -8, 24, 6.5, 2.5, 12)
-  tree(b, 38, 2, 6, 2.2, 13)
 }
 
 export const Playground = () => <Merged make={buildPlay} />

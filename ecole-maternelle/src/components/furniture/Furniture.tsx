@@ -8,15 +8,6 @@ const COLORS: MatKey[] = ['red', 'yellow', 'blue', 'green', 'orange', 'sky', 'pi
 
 // ----------------------------------------------------------------------------- éléments de base
 
-/** chaise enfant (assise 31 cm), `rot` = direction vers laquelle l'enfant regarde */
-function chair(b: Builder, x: number, y: number, z: number, rot: number, m: MatKey) {
-  const s = 0.3, sh = 0.31
-  for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) b.boxC('steel', x + dx * 0.12, y + dy * 0.12, z + sh / 2, 0.022, 0.022, sh)
-  b.boxC(m, x, y, z + sh, s, s, 0.025, rot)
-  const bx = x - Math.cos(rot) * 0.15, by = y - Math.sin(rot) * 0.15
-  b.boxC(m, bx, by, z + sh + 0.2, 0.025, s, 0.18, rot)
-}
-
 function table(b: Builder, cx: number, cy: number, z: number, w: number, d: number, h: number, top: MatKey = 'birch', legs: MatKey = 'birch') {
   b.box(top, cx - w / 2, cy - d / 2, z + h - 0.03, cx + w / 2, cy + d / 2, z + h)
   for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
@@ -101,21 +92,6 @@ function classroom(b: Builder, r: Rect, z: number, accent: MatKey) {
   b.box(accent === 'plasterBlue' ? 'rugBlue' : 'mint', x0 + 0.9, y1 - 2.1, z + 0.012, x0 + 2.6, y1 - 0.75, z + 0.016)
   b.box('birch', x0 + 0.35, y1 - 2.55, z, x0 + 3.15, y1 - 2.25, z + 0.26)
   b.box('birch', x0 + 0.1, y1 - 2.5, z, x0 + 0.4, y1 - 0.35, z + 0.26)
-  // tables (h 53 cm) et 27 chaises
-  const T = [[x0 + 1.5, y0 + 1.85], [x0 + 3.75, y0 + 1.85], [x0 + 6.0, y0 + 1.85], [x0 + 1.5, y0 + 3.75], [x0 + 3.75, y0 + 3.75]]
-  let c = 0
-  T.forEach(([tx, ty], i) => {
-    table(b, tx, ty, z, 1.4, 0.75, 0.53, 'birch', COLORS[i % COLORS.length])
-    const seats: [number, number, number][] = [
-      [tx - 0.4, ty - 0.6, Math.PI / 2], [tx + 0.4, ty - 0.6, Math.PI / 2],
-      [tx - 0.4, ty + 0.6, -Math.PI / 2], [tx + 0.4, ty + 0.6, -Math.PI / 2],
-      [tx - 0.95, ty, 0], [tx + 0.95, ty, Math.PI],
-    ]
-    for (const [sx, sy, rot] of seats) if (c < 27) chair(b, sx, sy, z, rot, COLORS[c++ % 4])
-  })
-  // dernière table : 3 chaises
-  table(b, x0 + 6.0, y0 + 3.75, z, 1.2, 0.75, 0.53, 'birch', 'purple')
-  for (const [sx, sy, rot] of [[x0 + 5.6, y0 + 3.15, Math.PI / 2], [x0 + 6.4, y0 + 3.15, Math.PI / 2], [x0 + 6.0, y0 + 4.35, -Math.PI / 2]] as [number, number, number][]) if (c < 27) chair(b, sx, sy, z, rot, COLORS[c++ % 4])
   // bureau de l'enseignant
   table(b, x1 - 1.2, y1 - 1.0, z, 1.4, 0.7, 0.75, 'whiteLam', 'blackAlu')
   b.box('blackMatte', x1 - 1.45, y1 - 0.65, z + 0.75, x1 - 0.95, y1 - 0.55, z + 1.05)
@@ -180,18 +156,8 @@ function buildRdc(b: Builder) {
 
   // direction : bureau face à la fenêtre (vue sur le portail), armoires, table de réunion
   {
-    const [x0, y0, x1, y1] = room(0, 'direction')
-    table(b, x0 + 2.2, y0 + 1.3, z, 1.6, 0.8, 0.75, 'woodFloor', 'blackAlu')
-    b.box('blackMatte', x0 + 1.95, y0 + 1.5, z + 0.75, x0 + 2.45, y0 + 1.58, z + 1.08)
-    b.boxC('blackMatte', x0 + 2.2, y0 + 2.05, z + 0.48, 0.5, 0.5, 0.08)
-    b.boxC('blackMatte', x0 + 2.2, y0 + 2.27, z + 0.8, 0.5, 0.06, 0.55)
-    b.boxC('steel', x0 + 2.2, y0 + 2.05, z + 0.22, 0.05, 0.05, 0.44)
-    tallCabinet(b, x0 + 0.02, y0 + 0.3, x0 + 0.45, y1 - 0.3, z, 1.95)
-    table(b, x0 + 2.4, y1 - 1.1, z, 1.2, 1.2, 0.74, 'whiteLam', 'blackAlu')
-    for (const [dx, dy] of [[-0.75, 0], [0.75, 0], [0, 0.75]]) b.boxC('fabricSage', x0 + 2.4 + dx, y1 - 1.1 + dy, z + 0.46, 0.45, 0.45, 0.07)
+    const [, y0, x1] = room(0, 'direction')
     b.box('whiteLam', x1 - 0.5, y0 + 0.3, z, x1 - 0.02, y0 + 1.5, z + 0.9) // imprimante / rangement
-    b.cyl('concrete', x1 - 0.35, y1 - 0.35, z, z + 0.4, 0.18, 0.22)
-    b.blob('leaves', x1 - 0.35, y1 - 0.35, z + 0.8, 0.35, 1.3, 1)
   }
   // hall : banque d'accueil, banc, panneau d'affichage
   {
@@ -243,10 +209,6 @@ function buildRdc(b: Builder) {
     for (let i = 0; i < 3; i++) {
       const cy = y0 + 1.2 + i * 1.65
       table(b, (x0 + x1) / 2, cy, z, 2.4, 0.7, 0.53, 'whiteLam', COLORS[i])
-      for (const dy of [-0.6, 0.6]) {
-        b.box(COLORS[i + 3], (x0 + x1) / 2 - 1.15, cy + dy - 0.15, z + 0.28, (x0 + x1) / 2 + 1.15, cy + dy + 0.15, z + 0.31)
-        for (const dx of [-1.0, 1.0]) b.box('steel', (x0 + x1) / 2 + dx - 0.02, cy + dy - 0.1, z, (x0 + x1) / 2 + dx + 0.02, cy + dy + 0.1, z + 0.28)
-      }
     }
   }
   // motricité / sieste : tapis, blocs de mousse, espalier, couchettes empilées
@@ -271,19 +233,13 @@ function buildR1(b: Builder) {
   sanitaires(b, room(1, 'sanit1'), z)
   // bibliothèque : rayonnages bas, tapis, poufs, tables rondes
   {
-    const [x0, y0, x1, y1] = room(1, 'biblio')
+    const [x0, y0, , y1] = room(1, 'biblio')
     bookcase(b, x0 + 0.02, y0 + 0.3, x0 + 0.32, y1 - 0.3, z, 1.05)
-    bookcase(b, x0 + 1.0, y1 - 0.32, x1 - 1.0, y1 - 0.02, z, 1.05)
     b.cyl('rugBlue', x0 + 2.4, y0 + 2.2, z, z + 0.012, 1.3, 1.3, 32)
     ;(['red', 'yellow', 'green', 'purple', 'orange'] as MatKey[]).forEach((m, i) => {
       const a = (i / 5) * Math.PI * 2
       b.blob(m, x0 + 2.4 + Math.cos(a) * 0.85, y0 + 2.2 + Math.sin(a) * 0.85, z + 0.17, 0.27, 0.6, 1)
     })
-    for (const cx of [x1 - 2.6, x1 - 1.1]) {
-      b.cyl('birch', cx, y0 + 1.6, z + 0.5, z + 0.53, 0.5, 0.5, 24)
-      b.cyl('steel', cx, y0 + 1.6, z, z + 0.5, 0.04)
-      for (let k = 0; k < 3; k++) chair(b, cx + Math.cos(k * 2.1) * 0.7, y0 + 1.6 + Math.sin(k * 2.1) * 0.7, z, k * 2.1 + Math.PI, COLORS[k + 2])
-    }
   }
   // réserve : rayonnages métalliques
   {
@@ -298,12 +254,6 @@ function buildR1(b: Builder) {
   {
     const [x0, y0, x1, y1] = room(1, 'profs')
     table(b, (x0 + x1) / 2, (y0 + y1) / 2, z, 1.1, 3.0, 0.75, 'woodFloor', 'blackAlu')
-    for (let k = 0; k < 4; k++) for (const s of [-1, 1]) {
-      const cx = (x0 + x1) / 2 + s * 0.8, cy = (y0 + y1) / 2 - 1.1 + k * 0.73
-      b.boxC('fabricSage', cx, cy, z + 0.46, 0.46, 0.46, 0.07)
-      b.boxC('fabricSage', cx + s * 0.21, cy, z + 0.78, 0.06, 0.46, 0.5)
-      b.boxC('steel', cx, cy, z + 0.22, 0.05, 0.05, 0.44)
-    }
     b.box('whiteLam', x0 + 0.05, y1 - 0.62, z, x1 - 0.05, y1 - 0.02, z + 0.9)
     b.box('concrete', x0 + 0.03, y1 - 0.64, z + 0.9, x1 - 0.03, y1 - 0.02, z + 0.94)
     b.box('whiteLam', x0 + 0.05, y1 - 0.4, z + 1.5, x1 - 0.05, y1 - 0.02, z + 2.2)

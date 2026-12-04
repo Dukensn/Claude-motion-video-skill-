@@ -6,6 +6,7 @@ import { GroundStructure, R1Structure, RoofStructure } from './components/buildi
 import { SchoolSign, Mural, Handprints } from './components/building/Signs'
 import { FutureGhost } from './components/building/Future'
 import { FurnitureR1, FurnitureRdc } from './components/furniture/Furniture'
+import { RealFurnitureR1, RealFurnitureRdc, RealFurnitureSite } from './components/furniture/Models'
 import { Fence, Preau, SiteGround, Stair } from './components/site/Site'
 import { Greenery, Playground } from './components/site/Playground'
 import { Lights } from './components/scene/Lights'
@@ -30,17 +31,20 @@ function School() {
       <Greenery />
       <Preau />
       <Stair />
+      <RealFurnitureSite />
 
       {/* rez-de-chaussée */}
       <GroundStructure />
       <LevelShell id="rdc" />
       <FurnitureRdc />
+      <RealFurnitureRdc />
 
       {/* étage */}
       <group visible={level !== 'rdc'}>
         <R1Structure />
         <LevelShell id="r1" />
         <FurnitureR1 />
+        <RealFurnitureR1 />
         <SchoolSign />
       </group>
 

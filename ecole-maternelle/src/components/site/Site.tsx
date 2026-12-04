@@ -11,9 +11,13 @@ function buildGround(b: Builder) {
   // terrain : pavés autobloquants partout, puis zones de sol souple
   b.box('pavers', 0, 0, -0.04, W, D, 0)
   // cour en EPDM (bordure béton)
+  // chaque zone posée un peu plus haut que la précédente (évite le scintillement des surfaces confondues)
+  let lift = 0
   const epdm = (m: MatKey, x0: number, y0: number, x1: number, y1: number) => {
-    b.box('curb', x0 - 0.08, y0 - 0.08, 0, x1 + 0.08, y1 + 0.08, 0.025)
-    b.box(m, x0, y0, 0, x1, y1, 0.03)
+    const t = 0.03 + lift
+    b.box('curb', x0 - 0.08, y0 - 0.08, 0, x1 + 0.08, y1 + 0.08, t - 0.005)
+    b.box(m, x0, y0, 0, x1, y1, t)
+    lift += 0.006
   }
   epdm('epdmGreen', 11.6, 2.6, 29.6, 11.9)
   epdm('epdmRed', 15.4, 3.4, 22.2, 9.6) // aire de jeux (amortissant)
@@ -22,7 +26,7 @@ function buildGround(b: Builder) {
   b.box('epdmSand', PREAU[0], PREAU[1] + 0.3, 0, PREAU[2] - 0.2, PREAU[3] - 0.2, 0.03) // sol du préau
   // marelle peinte
   const hop: [number, number][] = [[13.6, 8.7], [13.6, 9.3], [13.3, 9.9], [13.9, 9.9], [13.6, 10.5], [13.3, 11.1], [13.9, 11.1]]
-  hop.forEach(([x, y], i) => b.box(i % 2 ? 'yellow' : 'roadLine', x - 0.26, y - 0.26, 0.03, x + 0.26, y + 0.26, 0.034))
+  hop.forEach(([x, y], i) => b.box(i % 2 ? 'yellow' : 'roadLine', x - 0.26, y - 0.26, 0.049, x + 0.26, y + 0.26, 0.053))
 
   // trottoir, bordure, chaussée, trottoir d'en face
   b.box('sidewalk', -40, -3, -0.02, 70, 0, 0)
@@ -181,15 +185,6 @@ function buildPreau(b: Builder) {
   b.box('woodClad', x0 - 0.2, y0 - 0.3, h - 0.02, x1 + 0.1, y1, h)
   b.box('blackAlu', x0 - 0.22, y0 - 0.33, h - 0.05, x1 + 0.12, y0 - 0.3, h + 0.3)
   for (let x = x0 + 1; x < x1 - 0.6; x += 2.2) b.box('ledPanel', x, (y0 + y1) / 2 - 0.3, h - 0.035, x + 0.6, (y0 + y1) / 2 + 0.3, h - 0.02)
-  // bancs et tables basses
-  for (const y of [15.5, 18.5]) {
-    b.box('birch', 24.2, y, 0.52, 28.4, y + 0.7, 0.56)
-    for (const x of [24.4, 28.0]) b.box('blackAlu', x, y + 0.1, 0, x + 0.06, y + 0.6, 0.52)
-    for (const dy of [-0.45, 1.05]) {
-      b.box('birch', 24.2, y + dy, 0.3, 28.4, y + dy + 0.3, 0.34)
-      for (const x of [24.4, 28.0]) b.box('blackAlu', x, y + dy + 0.05, 0, x + 0.06, y + dy + 0.25, 0.3)
-    }
-  }
   // fontaine à eau
   b.cyl('steel', 29.3, 13.6, 0, 0.75, 0.18)
   b.cyl('steel', 29.3, 13.6, 0.75, 0.82, 0.25)
