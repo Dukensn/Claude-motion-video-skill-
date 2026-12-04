@@ -23,23 +23,23 @@ function Btn({ active, onClick, children, title }: { active?: boolean; onClick: 
 }
 
 export function Toolbar() {
-  const [open, setOpen] = useState(true)
+  const [open, setOpen] = useState(false)
   const { level, setLevel, camera, goTo, showFuture, toggleFuture, pt, startPT, stopPT } = useStore()
   const pct = Math.min(100, Math.round((pt.samples / pt.target) * 100))
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-10 flex justify-center p-3 sm:inset-x-auto sm:bottom-auto sm:left-0 sm:top-0 sm:block sm:p-4">
-      <div className="pointer-events-auto w-full max-w-md rounded-2xl border border-white/60 bg-white/75 shadow-xl backdrop-blur-md sm:w-72">
+    <div className="pointer-events-none fixed right-0 top-0 z-10 flex justify-end p-3 sm:inset-x-auto sm:bottom-auto sm:left-0 sm:top-0 sm:block sm:p-4">
+      <div className={`pointer-events-auto ${open ? "w-full max-w-md sm:w-72" : "w-auto"} rounded-2xl border border-white/60 bg-white/75 shadow-xl backdrop-blur-md`}>
         <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left">
           <div>
-            <div className="text-[15px] font-semibold text-neutral-900">École maternelle · R+1</div>
-            <div className="text-[11px] text-neutral-500">Terrain 30 × 22 m · 3 classes de 27 élèves</div>
+            <div className="text-[14px] font-semibold text-neutral-900">{open ? "École maternelle · R+1" : "☰ Menu"}</div>
+            {open && <div className="text-[11px] text-neutral-500">Terrain 30 × 22 m · 3 classes de 27 élèves</div>}
           </div>
           <span className="text-lg text-neutral-500">{open ? '▾' : '▸'}</span>
         </button>
 
         {open && (
-          <div className="max-h-[55vh] space-y-4 overflow-y-auto px-4 pb-4 sm:max-h-[calc(100vh-7rem)]">
+          <div className="max-h-[45vh] space-y-4 overflow-y-auto px-4 pb-4 sm:max-h-[calc(100vh-7rem)]">
             <section>
               <h3 className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-neutral-500">Niveaux</h3>
               <div className="grid grid-cols-3 gap-1.5">
@@ -55,7 +55,7 @@ export function Toolbar() {
               <h3 className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-neutral-500">Caméras</h3>
               <div className="grid grid-cols-2 gap-1.5">
                 {CAMERAS.map((c) => (
-                  <Btn key={c.id} active={camera === c.id} onClick={() => goTo(c.id)}>
+                  <Btn key={c.id} active={camera === c.id} onClick={() => { goTo(c.id); setOpen(false) }}>
                     {c.label}
                   </Btn>
                 ))}
