@@ -7,6 +7,8 @@ interface State {
   camera: string
   cameraNonce: number
   showFuture: boolean
+  walk: boolean
+  setWalk: (w: boolean) => void
   pt: { active: boolean; samples: number; target: number; status: string }
   setLevel: (l: LevelFilter) => void
   goTo: (id: string) => void
@@ -23,6 +25,8 @@ export const useStore = create<State>((set) => ({
   camera: 'facade',
   cameraNonce: 0,
   showFuture: false,
+  walk: false,
+  setWalk: (walk) => set(walk ? { walk, level: 'all', showFuture: false } : { walk }),
   pt: { active: false, samples: 0, target: isMobile ? 96 : 384, status: '' },
   setLevel: (level) => set({ level }),
   goTo: (camera) => set((s) => ({ camera, cameraNonce: s.cameraNonce + 1 })),

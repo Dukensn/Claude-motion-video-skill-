@@ -20,13 +20,7 @@ function buildGround(b: Builder) {
     lift += 0.006
   }
   epdm('epdmGreen', 11.6, 2.6, 29.6, 11.9)
-  epdm('epdmRed', 15.4, 3.4, 22.2, 9.6) // aire de jeux (amortissant)
-  epdm('epdmBlue', 23.2, 3.4, 29.2, 8.6) // balançoires
-  epdm('epdmYellow', 12.2, 8.3, 15.0, 11.4) // marelle / jeux au sol
   b.box('epdmSand', PREAU[0], PREAU[1] + 0.3, 0, PREAU[2] - 0.2, PREAU[3] - 0.2, 0.03) // sol du préau
-  // marelle peinte
-  const hop: [number, number][] = [[13.6, 8.7], [13.6, 9.3], [13.3, 9.9], [13.9, 9.9], [13.6, 10.5], [13.3, 11.1], [13.9, 11.1]]
-  hop.forEach(([x, y], i) => b.box(i % 2 ? 'yellow' : 'roadLine', x - 0.26, y - 0.26, 0.049, x + 0.26, y + 0.26, 0.053))
 
   // trottoir, bordure, chaussée, trottoir d'en face
   b.box('sidewalk', -40, -3, -0.02, 70, 0, 0)
@@ -167,7 +161,6 @@ function buildPreau(b: Builder) {
   b.box('blackMatte', x0 - 0.2, y0 - 0.3, h, x1 + 0.1, y1, h + 0.25) // toiture sombre
   b.box('woodClad', x0 - 0.2, y0 - 0.3, h - 0.02, x1 + 0.1, y1, h)
   b.box('blackAlu', x0 - 0.22, y0 - 0.33, h - 0.05, x1 + 0.12, y0 - 0.3, h + 0.3)
-  for (let x = x0 + 1; x < x1 - 0.6; x += 2.2) b.box('ledPanel', x, (y0 + y1) / 2 - 0.3, h - 0.035, x + 0.6, (y0 + y1) / 2 + 0.3, h - 0.02)
   // fontaine à eau
   b.cyl('steel', 29.3, 13.6, 0, 0.75, 0.18)
   b.cyl('steel', 29.3, 13.6, 0.75, 0.82, 0.25)

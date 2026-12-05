@@ -119,12 +119,9 @@ const extWalls = (rdc: boolean): WallDef[] => [
   // côté gauche : fenêtres pour chaque pièce (aucun voisin bâti)
   { rect: [0, 4.0, 0.25, 22], kind: 'ext',
     openings: [win(6.25, 1.8), win(10.55, 1.6), win(13.7, 1.0), win(16.5, 2.2), win(20.0, 2.2)] },
-  // façade arrière (fond) : cantine / profs, imposte des sanitaires, et pour chaque classe une fenêtre
-  // + un bandeau vitré haut au-dessus du tableau (le mur bas reste libre pour l'affichage)
+  // façade arrière (fond) : peu d'ouvertures — une fenêtre par classe + imposte haute des sanitaires
   { rect: [0, 21.75, 22.8, 22], kind: 'ext',
-    openings: [win(2.25, 2.0), high(5.8, 2.4, 2.1, 0.9),
-      high(10.4, 4.8, 1.95, 0.75), win(14.0, 1.3),
-      high(18.05, 4.8, 1.95, 0.75), win(21.65, 1.3)] },
+    openings: [high(5.8, 2.4, 2.1, 0.9), win(13.9, 1.5), win(21.55, 1.5)] },
   // pignon droit de l'aile du fond (côté préau)
   { rect: [22.55, 14.5, 22.8, 21.75], kind: 'ext', openings: [win(16.6, 2.2), win(19.9, 2.2)] },
   // façade de l'aile du fond côté cour : porte vitrée + 3 baies basses sécurisées par classe

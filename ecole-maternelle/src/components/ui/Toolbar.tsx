@@ -24,7 +24,7 @@ function Btn({ active, onClick, children, title }: { active?: boolean; onClick: 
 
 export function Toolbar() {
   const [open, setOpen] = useState(false)
-  const { level, setLevel, camera, goTo, showFuture, toggleFuture, pt, startPT, stopPT } = useStore()
+  const { level, setLevel, camera, goTo, showFuture, toggleFuture, pt, startPT, stopPT, setWalk } = useStore()
   const pct = Math.min(100, Math.round((pt.samples / pt.target) * 100))
 
   return (
@@ -104,6 +104,14 @@ export function Toolbar() {
           </div>
         )}
       </div>
+      {!open && !pt.active && (
+        <button
+          onClick={() => setWalk(true)}
+          className="pointer-events-auto fixed bottom-5 left-1/2 z-10 -translate-x-1/2 rounded-full bg-neutral-900/85 px-5 py-3 text-[14px] font-semibold text-white shadow-xl backdrop-blur"
+        >
+          🚶 Visiter à pied
+        </button>
+      )}
     </div>
   )
 }

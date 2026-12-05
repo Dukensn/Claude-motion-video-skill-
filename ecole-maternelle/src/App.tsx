@@ -8,12 +8,13 @@ import { FutureGhost } from './components/building/Future'
 import { FurnitureR1, FurnitureRdc } from './components/furniture/Furniture'
 import { RealFurnitureR1, RealFurnitureRdc, RealFurnitureSite } from './components/furniture/Models'
 import { Fence, Preau, SiteGround, Stair } from './components/site/Site'
-import { Playground } from './components/site/Playground'
 import { Lights } from './components/scene/Lights'
 import { Effects } from './components/scene/Effects'
 import { CameraRig } from './components/scene/CameraRig'
 import { PathTracer } from './components/scene/PathTracer'
 import { Toolbar } from './components/ui/Toolbar'
+import { Walker } from './components/scene/Walker'
+import { WalkHud } from './components/ui/WalkHud'
 import { isMobile, useStore } from './state/store'
 
 function School() {
@@ -27,7 +28,6 @@ function School() {
       <Fence />
       <Handprints />
       <Mural />
-      <Playground />
       <Preau />
       <Stair />
       <RealFurnitureSite />
@@ -59,6 +59,7 @@ function School() {
 
 export default function App() {
   const ptActive = useStore((s) => s.pt.active)
+  const walk = useStore((s) => s.walk)
   return (
     <div className="relative h-full w-full bg-neutral-200">
       <Canvas
@@ -72,9 +73,9 @@ export default function App() {
           <School />
           {ptActive ? <PathTracer /> : <Effects />}
         </Suspense>
-        <CameraRig />
+        {walk ? <Walker /> : <CameraRig />}
       </Canvas>
-      <Toolbar />
+      {walk ? <WalkHud /> : <Toolbar />}
     </div>
   )
 }

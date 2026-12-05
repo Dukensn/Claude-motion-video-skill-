@@ -46,12 +46,6 @@ export function buildLevel(b: Builder, L: LevelDef) {
       if (a.side === 'w') b.box(a.mat, x0, y0, z0, x0 + e, y1, z1)
       if (a.side === 'e') b.box(a.mat, x1 - e, y0, z0, x1, y1, z1)
     }
-    // dalles LED encastrées
-    const nx = Math.max(1, Math.round((x1 - x0) / 2.4)), ny = Math.max(1, Math.round((y1 - y0) / 2.4))
-    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
-      const cx = x0 + ((i + 0.5) * (x1 - x0)) / nx, cy = y0 + ((j + 0.5) * (y1 - y0)) / ny
-      b.box('ledPanel', cx - 0.3, cy - 0.3, L.ceiling - 0.015, cx + 0.3, cy + 0.3, L.ceiling)
-    }
   }
 }
 

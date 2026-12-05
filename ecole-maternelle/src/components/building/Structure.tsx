@@ -45,9 +45,6 @@ function buildGround(b: Builder) {
   }
   // poteaux RDC
   for (const [x, y] of COLUMNS) b.box('plaster', x - 0.125, y - 0.125, PLINTH, x + 0.125, y + 0.125, RDC_CEIL)
-  // dalles LED sous la galerie
-  for (let y = 5.5; y < 12.5; y += 3) b.box('ledPanel', 8.2, y - 0.3, RDC_CEIL - 0.015, 8.8, y + 0.3, RDC_CEIL)
-  for (let x = 11; x < 22.8; x += 3) b.box('ledPanel', x - 0.3, 13.2, RDC_CEIL - 0.015, x + 0.3, 13.8, RDC_CEIL)
 }
 
 function buildR1(b: Builder) {
@@ -63,8 +60,6 @@ function buildR1(b: Builder) {
   guardrail(b, 9.42, 4.25, 9.42, 12.5, z) // le long de la cour
   guardrail(b, STAIR.x1 + 0.05, 12.58, 22.55, 12.58, z) // aile du fond
   guardrail(b, 22.72, 12.75, 22.72, 14.45, z) // bout côté préau
-  for (let y = 5.5; y < 12.5; y += 3) b.box('ledPanel', 8.2, y - 0.3, R1_CEIL - 0.015, 8.8, y + 0.3, R1_CEIL)
-  for (let x = 11; x < 22.8; x += 3) b.box('ledPanel', x - 0.3, 13.2, R1_CEIL - 0.015, x + 0.3, 13.8, R1_CEIL)
   // bandeau de rive de dalle (noir) côté cour
   b.box('blackAlu', 9.5, 4.0, RDC_CEIL + 0.02, 9.54, 12.54, R1_FLOOR - 0.05)
   b.box('blackAlu', 9.5, 12.5, RDC_CEIL + 0.02, 22.84, 12.54, R1_FLOOR - 0.05)

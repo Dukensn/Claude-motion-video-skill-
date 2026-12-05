@@ -130,14 +130,7 @@ for (let i = 0; i < 3; i++) {
   const cy = cant[1] + 1.2 + i * 1.65, cx = (cant[0] + cant[2]) / 2
   for (const dx of [-0.8, 0, 0.8]) for (const s of [-1, 1]) KID_CHAIRS.push({ x: cx + dx, y: cy + s * 0.6, z: z0, face: s < 0 ? N : S, s: 0.58 })
 }
-const BENCHES: Place[] = [
-  { x: 26.0, y: 11.2, z: 0, face: S }, { x: 23.2, y: 11.2, z: 0, face: S }, { x: 16.0, y: 11.4, z: 0, face: S },
-  { x: hall[2] - 0.3, y: hall[1] + 2.2, z: z0, face: W },
-]
-const PICNIC: Place[] = [
-  { x: 25.0, y: 16.0, z: 0, face: E }, { x: 27.6, y: 16.0, z: 0, face: E },
-  { x: 25.0, y: 19.0, z: 0, face: E }, { x: 27.6, y: 19.0, z: 0, face: E },
-]
+const BENCHES: Place[] = [{ x: hall[2] - 0.3, y: hall[1] + 2.2, z: z0, face: W }] // cour laissée vide
 const CLASSES = [room(0, 'classe1'), room(1, 'classe2'), room(1, 'classe3')]
 const zc = (i: number) => (i ? z1 : z0)
 /** plantes d'intérieur réelles (Poly Haven CC0 + Objaverse CC-BY) */
@@ -160,11 +153,6 @@ san.forEach(([x0, y0, x1, y1], i) => {
   SINK_ADULT.push({ x: x1 - 0.26, y: y1 - 0.45, z: z + 0.35, face: W })
 })
 
-/** cour : vrais équipements de jeux (Objaverse, CC-BY) */
-const PLAY: Place[] = [{ x: 18.8, y: 6.4, z: 0, face: S, s: 1.15 }]
-const SWINGS: Place[] = [{ x: 26.2, y: 5.0, z: 0, face: S }]
-const SEESAW: Place[] = [{ x: 26.2, y: 7.5, z: 0, face: S }]
-const RIDERS: Place[] = [{ x: 16.2, y: 9.0, z: 0, face: N }, { x: 21.6, y: 9.0, z: 0, face: N + 0.5 }]
 /** bacs plantés (scan lidar réel) le long de la clôture et potager pédagogique */
 const BEDS: Place[] = []
 const bedRow = (x0: number, x1: number, y: number, s = 0.72) => {
@@ -185,6 +173,7 @@ export function RealFurnitureRdc() {
       <Baked url={url('drawer_cabinet')} at={[CABINETS[0], CABINETS[2]]} />
       <Baked url={url('Shelf_01')} at={[SHELVES[0]]} />
       <Baked url={url('plastic_monobloc_chair_01')} at={KID_CHAIRS} />
+      <Baked url={url('painted_wooden_bench')} at={BENCHES} />
       <Baked url={url('plant_tall')} at={PLANT_TALL} />
       <Baked url={url('potted_plant_01')} at={PLANT_FLOOR.slice(0, 1)} />
       <Baked url={url('plant_pothos')} at={PLANT_SHELF.slice(0, 1)} />
@@ -218,12 +207,6 @@ export function RealFurnitureR1() {
 export function RealFurnitureSite() {
   return (
     <>
-      <Baked url={url('painted_wooden_bench')} at={BENCHES} />
-      <Baked url={url('outdoor_table_chair_set_01')} at={PICNIC} />
-      <Baked url={url('play_structure')} at={PLAY} />
-      <Baked url={url('swing_set')} at={SWINGS} />
-      <Baked url={url('seesaw')} at={SEESAW} />
-      <Baked url={url('spring_ladybug')} at={RIDERS} />
       <Baked url={url('raised_bed')} at={BEDS} />
     </>
   )
