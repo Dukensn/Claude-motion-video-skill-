@@ -193,36 +193,13 @@ function buildRdc(b: Builder) {
       table(b, (x0 + x1) / 2, cy, z, 2.4, 0.7, 0.53, 'whiteLam', COLORS[i])
     }
   }
-  // motricité / sieste : tapis, blocs de mousse, espalier, couchettes empilées
-  {
-    const [x0, y0, x1, y1] = room(0, 'motricite')
-    const mats: MatKey[] = ['blue', 'red', 'yellow', 'green', 'blue', 'orange']
-    mats.forEach((m, i) => b.box(m, x0 + 1.0 + (i % 3) * 1.25, y0 + 1.6 + Math.floor(i / 3) * 2.05, z, x0 + 2.2 + (i % 3) * 1.25, y0 + 3.6 + Math.floor(i / 3) * 2.05, z + 0.08))
-    b.box('purple', x1 - 2.6, y0 + 1.5, z, x1 - 2.0, y0 + 2.1, z + 0.6)
-    b.cyl('yellow', x1 - 1.4, y0 + 1.8, z, z + 0.5, 0.3, 0.3, 18)
-    b.boxC('green', x1 - 2.2, y0 + 3.2, z + 0.2, 1.2, 0.6, 0.4, 0, 0, -0.3)
-    b.box('red', x1 - 1.6, y0 + 4.0, z, x1 - 1.0, y0 + 4.6, z + 0.3)
-    for (let k = 0; k < 9; k++) b.box('birch', x0 + 2.2 + k * 0.4, y1 - 0.12, z, x0 + 2.25 + k * 0.4, y1 - 0.05, z + 2.2)
-    for (let j = 1; j < 11; j++) b.bar('birch', [x0 + 2.2, y1 - 0.1, z + j * 0.2], [x0 + 5.45, y1 - 0.1, z + j * 0.2], 0.018, 6)
-    for (let k = 0; k < 7; k++) b.box(k % 2 ? 'mattress' : 'sky', x1 - 1.45, y1 - 1.7, z + k * 0.12, x1 - 0.15, y1 - 0.2, z + k * 0.12 + 0.1)
-  }
+  classroom(b, room(0, 'classe2'), z, 'plasterBlue')
 }
 
 function buildR1(b: Builder) {
   const z = LEVELS[1].floorTop
   classroom(b, room(1, 'classe3'), z, 'plasterOcre')
-  classroom(b, room(1, 'classe2'), z, 'plasterBlue')
   sanitaires(b, room(1, 'sanit1'), z)
-  // bibliothèque : rayonnages bas, tapis, poufs, tables rondes
-  {
-    const [x0, y0, , y1] = room(1, 'biblio')
-    bookcase(b, x0 + 0.02, y0 + 0.3, x0 + 0.32, y1 - 0.3, z, 0.85)
-    b.cyl('rugBlue', x0 + 2.4, y0 + 2.2, z, z + 0.012, 1.3, 1.3, 32)
-    ;(['red', 'yellow', 'green', 'purple', 'orange'] as MatKey[]).forEach((m, i) => {
-      const a = (i / 5) * Math.PI * 2
-      b.blob(m, x0 + 2.4 + Math.cos(a) * 0.85, y0 + 2.2 + Math.sin(a) * 0.85, z + 0.17, 0.27, 0.6, 1)
-    })
-  }
   // réserve : rayonnages métalliques
   {
     const [x0, y0, x1, y1] = room(1, 'reserve')

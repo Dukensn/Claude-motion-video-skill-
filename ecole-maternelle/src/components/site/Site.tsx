@@ -78,14 +78,15 @@ function buildFence(b: Builder) {
   b.box('plaster', ped.x0 - 0.3, -0.05, 0, ped.x0, 0.25, FH + 0.4)
   b.box('plaster', ped.x1, -0.05, 0, ped.x1 + 0.3, 0.25, FH + 0.4)
 
-  // accès piéton couvert : pergola noire du portillon jusqu'au hall
-  const px0 = ped.x0 - 0.3, px1 = ped.x1 + 0.3
-  for (const y of [0.45, 2.2, 3.9]) {
-    b.box('blackAlu', px0, y - 0.05, 0, px0 + 0.1, y + 0.05, 2.75)
-    b.box('blackAlu', px1 - 0.1, y - 0.05, 0, px1, y + 0.05, 2.75)
-  }
-  b.box('blackAlu', px0 - 0.1, 0.25, 2.75, px1 + 0.1, 4.0, 2.9)
-  for (let y = 0.4; y < 3.9; y += 0.18) b.box('woodClad', px0, y, 2.68, px1, y + 0.08, 2.75)
+  // auvent d'entrée (comme la photo de référence) : dalle mince à bandeau noir sur 2 poteaux noirs
+  const ax0 = 4.4, ax1 = 7.8, ay0 = 1.6, zt = 3.35
+  for (const x of [ax0 + 0.15, ax1 - 0.15]) b.box('blackMatte', x - 0.125, ay0 + 0.05, 0, x + 0.125, ay0 + 0.3, zt - 0.4)
+  b.box('plaster', ax0, ay0, zt - 0.4, ax1, 4.0, zt)
+  b.box('ceiling', ax0 + 0.05, ay0 + 0.05, zt - 0.42, ax1 - 0.05, 3.98, zt - 0.4)
+  b.box('blackMatte', ax0 - 0.03, ay0 - 0.03, zt - 0.45, ax1 + 0.03, ay0, zt + 0.02)
+  b.box('blackMatte', ax0 - 0.03, ay0, zt - 0.45, ax0, 4.0, zt + 0.02)
+  b.box('blackMatte', ax1, ay0, zt - 0.45, ax1 + 0.03, 4.0, zt + 0.02)
+  for (const x of [5.0, 6.1, 7.2]) b.box('ledPanel', x - 0.12, 2.6, zt - 0.425, x + 0.12, 2.84, zt - 0.42)
   // bande podotactile / cheminement
   b.box('sidewalk', ped.x0, 0.2, 0, ped.x1, 4.0, 0.012)
 }

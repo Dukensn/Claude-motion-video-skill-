@@ -1,18 +1,17 @@
 import { Merged } from '../scene/Merged'
 import { addWall } from '../../lib/walls'
-import { LEVELS, R1_FLOOR, ROOF_TOP, WINGS, type LevelDef, type FloorFinish } from '../../data/schoolPlan'
+import { LEVELS, R1_FLOOR, ROOF_TOP, type LevelDef, type FloorFinish } from '../../data/schoolPlan'
 import type { Builder } from '../../lib/builder'
 import type { MatKey } from '../../materials'
 
 const FLOOR: Record<FloorFinish, MatKey> = { tile: 'tile', tileWet: 'tileWet', vinyl: 'vinyl', wood: 'woodFloor' }
-const ROOM_FLOOR: Record<string, MatKey> = { motricite: 'vinylBlue', profs: 'vinyl', direction: 'woodFloor' }
+const ROOM_FLOOR: Record<string, MatKey> = { profs: 'vinyl', direction: 'woodFloor' }
 
 /** accents de couleur intérieurs : un mur plein (sans porte ni fenêtre) peint par pièce */
 const ACCENT: Record<string, { mat: MatKey; side: 'n' | 's' | 'w' | 'e' }> = {
   classe1: { mat: 'plasterSage', side: 'e' },
   classe2: { mat: 'plasterBlue', side: 'w' },
   classe3: { mat: 'plasterOcre', side: 'e' },
-  motricite: { mat: 'plasterPink', side: 'w' },
   hall: { mat: 'plasterOcre', side: 'n' },
   cantine: { mat: 'plasterSage', side: 'e' },
   direction: { mat: 'plasterSage', side: 'n' },
@@ -27,7 +26,7 @@ export function buildLevel(b: Builder, L: LevelDef) {
       base: w.kind === 'ext' ? base : L.floorTop,
       top: w.kind === 'ext' ? top : L.ceiling,
       floorTop: L.floorTop,
-      wings: WINGS,
+      wings: L.wings,
     })
   }
   for (const r of L.rooms) {

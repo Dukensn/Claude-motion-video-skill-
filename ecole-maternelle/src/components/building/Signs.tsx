@@ -22,26 +22,36 @@ function Plane({ tex, w, h, pos, rotY = 0, rough = 0.6, emissive = 0 }: { tex: T
   )
 }
 
-/** bandeau noir « École Maternelle » sur la façade rue, au niveau de la dalle */
+/** enseigne blanche « École Maternelle » posée sur l'auvent d'entrée (inspirée de la photo de référence) */
 export function SchoolSign() {
-  const tex = useMemo(() => canvasTex(2048, 160, (ctx, w, h) => {
-    ctx.fillStyle = '#131415'; ctx.fillRect(0, 0, w, h)
-    ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'middle'
-    ctx.font = 'bold 86px "Trebuchet MS", "DejaVu Sans", sans-serif'
-    ctx.textAlign = 'left'; ctx.fillText('ÉCOLE MATERNELLE', 70, h / 2 + 4)
-    ctx.font = '500 50px "Trebuchet MS", "DejaVu Sans", sans-serif'
-    ctx.fillStyle = '#e8c06a'; ctx.textAlign = 'right'; ctx.fillText('Apprendre · Grandir · Réussir', w - 70, h / 2 + 4)
-    // petit soleil-logo
-    ctx.fillStyle = '#f2b632'; ctx.beginPath(); ctx.arc(30, h / 2, 14, 0, Math.PI * 2); ctx.fill()
+  const tex = useMemo(() => canvasTex(1700, 500, (ctx, w, h) => {
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h)
+    // logo : livre ouvert bleu + deux enfants (orange, bleu ciel)
+    const cx = w / 2, ly = 150
+    ctx.fillStyle = '#1f6fc5'
+    ctx.beginPath(); ctx.moveTo(cx - 150, ly + 40); ctx.quadraticCurveTo(cx - 75, ly + 10, cx, ly + 45); ctx.lineTo(cx, ly + 85)
+    ctx.quadraticCurveTo(cx - 75, ly + 50, cx - 150, ly + 80); ctx.closePath(); ctx.fill()
+    ctx.beginPath(); ctx.moveTo(cx + 150, ly + 40); ctx.quadraticCurveTo(cx + 75, ly + 10, cx, ly + 45); ctx.lineTo(cx, ly + 85)
+    ctx.quadraticCurveTo(cx + 75, ly + 50, cx + 150, ly + 80); ctx.closePath(); ctx.fill()
+    ctx.fillStyle = '#2f9be0'; ctx.beginPath(); ctx.arc(cx - 45, ly - 50, 26, 0, Math.PI * 2); ctx.fill()
+    ctx.beginPath(); ctx.ellipse(cx - 45, ly + 2, 30, 42, 0, 0, Math.PI * 2); ctx.fill()
+    ctx.fillStyle = '#f08a24'; ctx.beginPath(); ctx.arc(cx + 45, ly - 62, 28, 0, Math.PI * 2); ctx.fill()
+    ctx.beginPath(); ctx.ellipse(cx + 45, ly - 6, 32, 46, 0, 0, Math.PI * 2); ctx.fill()
+    // texte
+    ctx.fillStyle = '#1b2433'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+    ctx.font = 'bold 150px "Trebuchet MS", "DejaVu Sans", sans-serif'
+    ctx.fillText('École Maternelle', cx, 330)
+    ctx.font = '600 64px "Trebuchet MS", "DejaVu Sans", sans-serif'; ctx.fillStyle = '#2a3445'
+    ctx.fillText('Apprendre · Grandir · Réussir', cx, 440)
   }), [])
-  const z0 = LEVELS[0].ceiling + 0.02, z1 = LEVELS[1].floorTop - 0.04
+  const z0 = LEVELS[0].ceiling + 0.02, h = 1.05, y = 1.66
   return (
     <group>
-      <mesh position={P(4.75, 3.95, (z0 + z1) / 2)} castShadow>
-        <boxGeometry args={[9.7, z1 - z0, 0.1]} />
-        <meshStandardMaterial color="#131415" roughness={0.45} metalness={0.2} />
+      <mesh position={P(6.1, y + 0.14, z0 + h / 2)} castShadow receiveShadow>
+        <boxGeometry args={[3.5, h, 0.28]} />
+        <meshStandardMaterial color="#f7f7f5" roughness={0.6} />
       </mesh>
-      <Plane tex={tex} w={9.5} h={(z1 - z0) * 0.92} pos={P(4.75, 3.894, (z0 + z1) / 2)} rough={0.4} emissive={0.15} />
+      <Plane tex={tex} w={3.4} h={h * 0.96} pos={P(6.1, y - 0.005, z0 + h / 2)} rough={0.5} emissive={0.08} />
     </group>
   )
 }

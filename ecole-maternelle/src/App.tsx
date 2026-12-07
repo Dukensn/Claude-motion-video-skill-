@@ -29,6 +29,7 @@ function School() {
       <Preau />
       <Stair />
       <RealFurnitureSite />
+      <SchoolSign />
 
       {/* rez-de-chaussée */}
       <GroundStructure />
@@ -42,7 +43,6 @@ function School() {
         <LevelShell id="r1" />
         <FurnitureR1 />
         <RealFurnitureR1 />
-        <SchoolSign />
       </group>
 
       {/* toit-terrasse */}
