@@ -27,7 +27,7 @@ export interface WallDef {
   kind: 'ext' | 'part'
   openings?: Opening[]
   /** finition côté extérieur (couleur d'accent de la façade) */
-  finish?: 'white' | 'wood' | 'black'
+  finish?: 'white' | 'wood' | 'black' | 'sand'
 }
 
 export type FloorFinish = 'tile' | 'tileWet' | 'vinyl' | 'wood'
@@ -114,7 +114,7 @@ const high = (at: number, width = 2.4, sill = 2.2, height = 0.6): Opening => ({ 
 // murs communs aux deux niveaux
 const extWalls = (rdc: boolean): WallDef[] => [
   // façade de l'aile gauche, côté rue (direction + hall au RDC, bibliothèque à l'étage)
-  { rect: [0, 4.0, 7.5, 4.25], kind: 'ext', finish: rdc ? 'white' : 'wood',
+  { rect: [0, 4.0, 7.5, 4.25], kind: 'ext', finish: rdc ? 'white' : 'sand',
     openings: rdc ? [win(2.5, 2.6, 0.9, 1.7), glass(6.1, 1.8)] : [win(2.0, 2.4), win(5.4, 2.4)] },
   // côté gauche : fenêtres pour chaque pièce (aucun voisin bâti)
   { rect: [0, 4.0, 0.25, 22], kind: 'ext',
@@ -196,6 +196,10 @@ export const CAMERAS: CameraPreset[] = [
   { id: 'facade', label: 'Façade 30 m (rue)', pos: [1.0, -12.0, 4.2], target: [7.5, 7.5, 3.6], level: 'all' },
   { id: 'cour', label: 'Cour de récréation', pos: [25.8, 1.7, 2.1], target: [10, 14, 3.0], level: 'all' },
   { id: 'arriere', label: 'Façade arrière', pos: [21.5, 40.0, 5.0], target: [10.5, 21.0, 3.6], level: 'all' },
+  { id: 'hall', label: "Hall d'accueil", pos: [6.95, 8.0, 1.75], target: [5.2, 4.5, 1.3], level: 'all' },
+  { id: 'cantine', label: 'Cantine', pos: [3.95, 15.05, 1.8], target: [1.0, 21.0, 0.6], level: 'all' },
+  { id: 'motricite', label: 'Motricité / sieste', pos: [22.25, 15.05, 2.2], target: [16.5, 20.5, 0.4], level: 'all' },
+  { id: 'biblio', label: 'Bibliothèque', pos: [6.95, 8.0, R1_FLOOR + 1.75], target: [1.5, 4.8, R1_FLOOR + 0.8], level: 'all' },
   { id: 'direction', label: 'Direction', pos: [4.5, 8.1, 2.4], target: [1.6, 4.7, 0.7], level: 'all' },
   { id: 'classe1', label: 'Classe RDC (27 élèves)', pos: [14.3, 15.3, 2.4], target: [9.0, 20.5, 0.4], level: 'all' },
   { id: 'classe3', label: 'Classe étage', pos: [21.9, 15.3, R1_FLOOR + 2.3], target: [16.5, 20.5, R1_FLOOR + 0.3], level: 'all' },

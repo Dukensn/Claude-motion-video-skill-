@@ -8,15 +8,15 @@ import { isMobile } from '../../state/store'
 export function Lights() {
   return (
     <>
-      <Environment files="/hdri/quarry_01_1k.hdr" background backgroundBlurriness={0.02} environmentIntensity={0.9} />
+      <Environment files="/hdri/quarry_01_2k.hdr" background backgroundBlurriness={0.02} environmentIntensity={0.9} />
       <hemisphereLight args={['#dfe9f5', '#8a7f6e', 0.25]} />
       <directionalLight
         position={[22, 34, 26]}
         intensity={2.6}
         color="#fff3e2"
         castShadow
-        shadow-mapSize-width={isMobile ? 1024 : 2048}
-        shadow-mapSize-height={isMobile ? 1024 : 2048}
+        shadow-mapSize-width={isMobile ? 2048 : 4096}
+        shadow-mapSize-height={isMobile ? 2048 : 4096}
         shadow-camera-left={-32}
         shadow-camera-right={32}
         shadow-camera-top={32}

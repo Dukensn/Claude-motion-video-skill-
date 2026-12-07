@@ -3,7 +3,7 @@ import { Suspense } from 'react'
 import * as THREE from 'three'
 import { LevelShell } from './components/floors/LevelShell'
 import { GroundStructure, R1Structure, RoofStructure } from './components/building/Structure'
-import { SchoolSign, Mural, Handprints } from './components/building/Signs'
+import { SchoolSign } from './components/building/Signs'
 import { FutureGhost } from './components/building/Future'
 import { FurnitureR1, FurnitureRdc } from './components/furniture/Furniture'
 import { RealFurnitureR1, RealFurnitureRdc, RealFurnitureSite } from './components/furniture/Models'
@@ -26,8 +26,6 @@ function School() {
       {/* site (toujours visible) */}
       <SiteGround />
       <Fence />
-      <Handprints />
-      <Mural />
       <Preau />
       <Stair />
       <RealFurnitureSite />
@@ -65,7 +63,7 @@ export default function App() {
       <Canvas
         shadows
         dpr={isMobile ? [1, 1.5] : [1, 2]}
-        gl={{ antialias: !isMobile, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.0 }}
+        gl={{ antialias: !isMobile, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.0 }}
         camera={{ fov: 50, near: 0.1, far: 400, position: [6, 6.5, 24] }}
       >
         <Suspense fallback={null}>

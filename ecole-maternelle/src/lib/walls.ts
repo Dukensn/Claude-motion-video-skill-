@@ -79,7 +79,7 @@ export function addWall(b: Builder, w: WallDef, o: WallOpts) {
 
   // bardage (bois / noir) collé sur la face extérieure, entre les ouvertures
   if (w.finish && w.finish !== 'white' && outerSign !== 0) {
-    const cm: MatKey = w.finish === 'wood' ? 'woodClad' : 'blackAlu'
+    const cm: MatKey = w.finish === 'wood' ? 'woodClad' : w.finish === 'sand' ? 'plasterSand' : 'blackAlu'
     const T0 = outerSign < 0 ? t0 - 0.035 : t1, T1 = outerSign < 0 ? t0 : t1 + 0.035
     let c = a0
     for (const op of ops) {
