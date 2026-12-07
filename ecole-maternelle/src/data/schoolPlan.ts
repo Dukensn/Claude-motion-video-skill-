@@ -155,8 +155,8 @@ const rdcWalls: WallDef[] = [
 
 // murs extérieurs de l'étage (emprise réduite)
 const r1Walls: WallDef[] = [
-  // façade rue de l'étage : bardage bois, brise-soleil noir devant la fenêtre de gauche
-  { rect: [0, 8.15, 7.5, 8.4], kind: 'ext', finish: 'wood', openings: [win(1.6, 2.2), win(5.2, 2.0)] },
+  // façade rue de l'étage : enduit blanc, brise-soleil noir devant la fenêtre de gauche
+  { rect: [0, 8.15, 7.5, 8.4], kind: 'ext', finish: 'white', openings: [win(1.6, 2.2), win(5.2, 2.0)] },
   { rect: [0, 8.15, 0.25, 22], kind: 'ext', openings: [win(10.55, 1.6), win(13.7, 1.0), win(16.5, 2.2), win(20.0, 2.2)] },
   { rect: [0, 21.75, 15.15, 22], kind: 'ext', openings: [high(5.8, 2.4, 2.1, 0.9), win(11.1, 1.5)] },
   // pignon est de la grande section : fenêtres pour la ventilation traversante

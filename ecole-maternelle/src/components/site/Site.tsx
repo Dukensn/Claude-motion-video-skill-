@@ -136,7 +136,7 @@ export function buildStair(b: Builder) {
     const pts = [yStart - 0.3, yStart, yStart + (n - 1) * tread, flight2Start, yEnd, yEnd + 0.15]
     for (let i = 0; i < pts.length - 1; i++) {
       const ya = pts[i], yb = pts[i + 1]
-      if (outer) b.bar('wood', [x, ya, slope(ya) + H], [x, yb, slope(yb) + H], 0.03)
+      if (outer) b.bar('blackAlu', [x, ya, slope(ya) + H], [x, yb, slope(yb) + H], 0.03)
       b.bar('steel', [x + (outer ? -0.06 : 0.06), ya, slope(ya) + 0.9], [x + (outer ? -0.06 : 0.06), yb, slope(yb) + 0.9], 0.022)
       b.bar('steel', [x + (outer ? -0.06 : 0.06), ya, slope(ya) + 0.6], [x + (outer ? -0.06 : 0.06), yb, slope(yb) + 0.6], 0.02)
     }

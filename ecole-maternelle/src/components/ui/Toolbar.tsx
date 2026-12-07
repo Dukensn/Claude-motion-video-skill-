@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { CAMERAS } from '../../data/schoolPlan'
+import { CAMERAS } from '../../data/cameras'
 import { useStore, type LevelFilter } from '../../state/store'
+import { VERSION, VERSIONS, switchVersion } from '../../version'
 
 const LEVELS: { id: LevelFilter; label: string; hint: string }[] = [
   { id: 'all', label: 'Complet', hint: 'Bâtiment entier' },
@@ -32,7 +33,7 @@ export function Toolbar() {
       <div className={`pointer-events-auto ${open ? "w-full max-w-md sm:w-72" : "w-auto"} rounded-2xl border border-white/60 bg-white/75 shadow-xl backdrop-blur-md`}>
         <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left">
           <div>
-            <div className="text-[14px] font-semibold text-neutral-900">{open ? "École maternelle · R+1" : "☰ Menu"}</div>
+            <div className="text-[14px] font-semibold text-neutral-900">{open ? "École maternelle · R+1" : `☰ Menu · ${VERSION === 'eco' ? 'Éco' : 'Complète'}`}</div>
             {open && <div className="text-[11px] text-neutral-500">Terrain 30 × 22 m · 3 classes de 27 élèves</div>}
           </div>
           <span className="text-lg text-neutral-500">{open ? '▾' : '▸'}</span>
@@ -40,6 +41,18 @@ export function Toolbar() {
 
         {open && (
           <div className="max-h-[45vh] space-y-4 overflow-y-auto px-4 pb-4 sm:max-h-[calc(100vh-7rem)]">
+            <section>
+              <h3 className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-neutral-500">Version du projet</h3>
+              <div className="grid grid-cols-2 gap-1.5">
+                {VERSIONS.map((v) => (
+                  <Btn key={v.id} active={VERSION === v.id} onClick={() => VERSION !== v.id && switchVersion(v.id)} title={v.hint}>
+                    {v.label}
+                    <span className="block text-[11px] opacity-70">{v.hint}</span>
+                  </Btn>
+                ))}
+              </div>
+            </section>
+
             <section>
               <h3 className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-neutral-500">Niveaux</h3>
               <div className="grid grid-cols-3 gap-1.5">

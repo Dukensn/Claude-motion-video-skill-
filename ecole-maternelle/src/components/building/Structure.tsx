@@ -111,7 +111,7 @@ function buildRoof(b: Builder) {
   const cas: Rect[] = [[0, 7.35, 10.3, 8.15], [9.5, 8.15, 10.3, 11.7], [9.5, 11.7, 15.95, 12.5], [15.15, 12.5, 15.95, 22]]
   for (const r of cas) {
     b.box('plaster', r[0], r[1], zc, r[2], r[3], ROOF_TOP)
-    b.box('woodClad', r[0], r[1], zc - 0.02, r[2], r[3], zc)
+    b.box('ceiling', r[0], r[1], zc - 0.02, r[2], r[3], zc)
   }
   // grand bandeau noir : rive de la casquette + acrotère, d'un seul tenant (≈ 0,90 m)
   const zt = ROOF_TOP + PARAPET

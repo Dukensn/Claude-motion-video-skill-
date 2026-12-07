@@ -22,7 +22,7 @@ function Plane({ tex, w, h, pos, rotY = 0, rough = 0.6, emissive = 0 }: { tex: T
   )
 }
 
-/** enseigne blanche « École Maternelle » posée sur l'auvent d'entrée (inspirée de la photo de référence) */
+/** enseigne blanche posée sur l'auvent d'entrée ; le nom de l'école n'est pas encore choisi */
 export function SchoolSign() {
   const tex = useMemo(() => canvasTex(1700, 500, (ctx, w, h) => {
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h)
@@ -42,7 +42,7 @@ export function SchoolSign() {
     ctx.font = 'bold 150px "Trebuchet MS", "DejaVu Sans", sans-serif'
     ctx.fillText('École Maternelle', cx, 330)
     ctx.font = '600 64px "Trebuchet MS", "DejaVu Sans", sans-serif'; ctx.fillStyle = '#2a3445'
-    ctx.fillText('Apprendre · Grandir · Réussir', cx, 440)
+    ctx.fillText('Léogâne', cx, 440)
   }), [])
   const z0 = LEVELS[0].ceiling + 0.02, h = 1.05, y = 1.66
   return (

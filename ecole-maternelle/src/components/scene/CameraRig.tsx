@@ -1,6 +1,6 @@
 import { CameraControls } from '@react-three/drei'
 import { useEffect, useRef } from 'react'
-import { CAMERAS } from '../../data/schoolPlan'
+import { CAMERAS } from '../../data/cameras'
 import { toThree } from '../../lib/builder'
 import { useStore } from '../../state/store'
 

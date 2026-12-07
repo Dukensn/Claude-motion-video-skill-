@@ -1,13 +1,9 @@
 import { Canvas } from '@react-three/fiber'
 import { Suspense } from 'react'
 import * as THREE from 'three'
-import { LevelShell } from './components/floors/LevelShell'
-import { GroundStructure, R1Structure, RoofStructure } from './components/building/Structure'
-import { SchoolSign } from './components/building/Signs'
-import { FutureGhost } from './components/building/Future'
-import { FurnitureR1, FurnitureRdc } from './components/furniture/Furniture'
-import { RealFurnitureR1, RealFurnitureRdc, RealFurnitureSite } from './components/furniture/Models'
-import { Fence, Preau, SiteGround, Stair } from './components/site/Site'
+import { School as SchoolEco } from './components/School'
+import { School as SchoolComplete } from './versions/complete/School'
+import { VERSION } from './version'
 import { Lights } from './components/scene/Lights'
 import { Effects } from './components/scene/Effects'
 import { CameraRig } from './components/scene/CameraRig'
@@ -17,43 +13,7 @@ import { Walker } from './components/scene/Walker'
 import { WalkHud } from './components/ui/WalkHud'
 import { isMobile, useStore } from './state/store'
 
-function School() {
-  const level = useStore((s) => s.level)
-  const showFuture = useStore((s) => s.showFuture)
-  const ptActive = useStore((s) => s.pt.active)
-  return (
-    <>
-      {/* site (toujours visible) */}
-      <SiteGround />
-      <Fence />
-      <Preau />
-      <Stair />
-      <RealFurnitureSite />
-      <SchoolSign />
-
-      {/* rez-de-chaussée */}
-      <GroundStructure />
-      <LevelShell id="rdc" />
-      <FurnitureRdc />
-      <RealFurnitureRdc />
-
-      {/* étage */}
-      <group visible={level !== 'rdc'}>
-        <R1Structure />
-        <LevelShell id="r1" />
-        <FurnitureR1 />
-        <RealFurnitureR1 />
-      </group>
-
-      {/* toit-terrasse */}
-      <group visible={level === 'all'}>
-        <RoofStructure />
-      </group>
-
-      {showFuture && level === 'all' && !ptActive && <FutureGhost />}
-    </>
-  )
-}
+const School = VERSION === 'complete' ? SchoolComplete : SchoolEco
 
 export default function App() {
   const ptActive = useStore((s) => s.pt.active)
