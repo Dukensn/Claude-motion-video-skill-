@@ -19,8 +19,8 @@ function buildGround(b: Builder) {
     b.box(m, x0, y0, 0, x1, y1, t)
     lift += 0.006
   }
-  epdm('courtConcrete', 11.6, 2.6, 29.6, 11.9)
-  b.box('courtConcrete', PREAU[0], PREAU[1] + 0.3, 0, PREAU[2] - 0.2, PREAU[3] - 0.2, 0.03) // sol du préau
+  epdm('epdmGreen', 11.6, 2.6, 29.6, 11.9)
+  b.box('epdmSand', PREAU[0], PREAU[1] + 0.3, 0, PREAU[2] - 0.2, PREAU[3] - 0.2, 0.03) // sol du préau
 
   // trottoir, bordure, chaussée, trottoir d'en face
   b.box('sidewalk', -40, -3, -0.02, 70, 0, 0)
