@@ -22,15 +22,10 @@ function Plane({ tex, w, h, pos, rotY = 0, rough = 0.6, emissive = 0 }: { tex: T
   )
 }
 
-/** bandeau noir « École Maternelle » sur la façade rue, au niveau de la dalle */
+/** bandeau noir sans texte (nom de l'école pas encore choisi) sur la façade rue, au niveau de la dalle */
 export function SchoolSign() {
   const tex = useMemo(() => canvasTex(2048, 160, (ctx, w, h) => {
     ctx.fillStyle = '#131415'; ctx.fillRect(0, 0, w, h)
-    ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'middle'
-    ctx.font = 'bold 86px "Trebuchet MS", "DejaVu Sans", sans-serif'
-    ctx.textAlign = 'left'; ctx.fillText('ÉCOLE MATERNELLE', 70, h / 2 + 4)
-    ctx.font = '500 50px "Trebuchet MS", "DejaVu Sans", sans-serif'
-    ctx.fillStyle = '#e8c06a'; ctx.textAlign = 'right'; ctx.fillText('Léogâne', w - 70, h / 2 + 4)
     // petit soleil-logo
     ctx.fillStyle = '#f2b632'; ctx.beginPath(); ctx.arc(30, h / 2, 14, 0, Math.PI * 2); ctx.fill()
   }), [])

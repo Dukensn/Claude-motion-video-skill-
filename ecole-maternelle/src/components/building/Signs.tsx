@@ -27,6 +27,7 @@ export function SchoolSign() {
   const tex = useMemo(() => canvasTex(1700, 500, (ctx, w, h) => {
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h)
     // logo : livre ouvert bleu + deux enfants (orange, bleu ciel)
+    ctx.translate(w / 2, h / 2 + 20); ctx.scale(1.6, 1.6); ctx.translate(-w / 2, -150)
     const cx = w / 2, ly = 150
     ctx.fillStyle = '#1f6fc5'
     ctx.beginPath(); ctx.moveTo(cx - 150, ly + 40); ctx.quadraticCurveTo(cx - 75, ly + 10, cx, ly + 45); ctx.lineTo(cx, ly + 85)
@@ -37,12 +38,7 @@ export function SchoolSign() {
     ctx.beginPath(); ctx.ellipse(cx - 45, ly + 2, 30, 42, 0, 0, Math.PI * 2); ctx.fill()
     ctx.fillStyle = '#f08a24'; ctx.beginPath(); ctx.arc(cx + 45, ly - 62, 28, 0, Math.PI * 2); ctx.fill()
     ctx.beginPath(); ctx.ellipse(cx + 45, ly - 6, 32, 46, 0, 0, Math.PI * 2); ctx.fill()
-    // texte
-    ctx.fillStyle = '#1b2433'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
-    ctx.font = 'bold 150px "Trebuchet MS", "DejaVu Sans", sans-serif'
-    ctx.fillText('École Maternelle', cx, 330)
-    ctx.font = '600 64px "Trebuchet MS", "DejaVu Sans", sans-serif'; ctx.fillStyle = '#2a3445'
-    ctx.fillText('Léogâne', cx, 440)
+    // pas de texte : le nom de l'école n'est pas encore choisi
   }), [])
   const z0 = LEVELS[0].ceiling + 0.02, h = 1.05, y = 1.66
   return (
