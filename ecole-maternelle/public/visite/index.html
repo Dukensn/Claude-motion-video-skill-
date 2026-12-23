@@ -20,9 +20,9 @@ footer{position:fixed;bottom:0;left:0;right:0;background:var(--paper);padding:8p
 .modes,.lieux{display:flex;gap:4px;overflow-x:auto;padding:0 10px;scrollbar-width:none}
 .modes::-webkit-scrollbar,.lieux::-webkit-scrollbar{display:none}
 .modes button[aria-pressed=true]{background:var(--ink);color:#fff}
-.lieux{margin-top:4px}.lieux button{background:var(--soft);font-weight:400;flex:none}
+.modes button{flex:none;padding:0 12px}.lieux{margin-top:4px}.lieux button{background:var(--soft);font-weight:400;flex:none}
 .lieux button[aria-current=true]{background:var(--bois);color:#fff}
-@media(min-width:900px){.modes,.lieux{justify-content:center}}
+@media(min-width:900px){.modes,.lieux{justify-content:safe center}}
 #aide{position:fixed;left:50%;transform:translateX(-50%);bottom:126px;background:rgb(29 26 23/.82);color:#fff;padding:8px 14px;border-radius:8px;font-size:14px;text-align:center;max-width:92vw;width:max-content;pointer-events:none;transition:opacity .5s}
 #noms button{position:fixed;left:0;top:0;min-height:0;padding:4px 8px;font-size:13px;line-height:1.2;background:var(--paper);border-radius:6px;text-align:center;will-change:transform}
 #noms small{display:block;font-weight:400;font-size:13px}
@@ -75,7 +75,7 @@ sol.shadow.mapSize.setScalar(tel?2048:4096);Object.assign(sol.shadow.camera,{lef
 // ciel
 const ciel=new T.Mesh(new T.SphereGeometry(600,32,20),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,toneMapped:false,vertexShader:'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
 fragmentShader:'varying vec3 d;void main(){float h=clamp(normalize(d).y,0.,1.);vec3 c=mix(vec3(.80,.89,.96),vec3(.28,.53,.84),pow(h,.55));gl_FragColor=vec4(c,1.);}'}));sc.add(ciel);
-sc.fog=new T.Fog(0xcfe2f1,90,520);
+sc.fog=new T.Fog(0xcfe2f1,130,560);
 const es=new T.Scene();es.add(ciel.clone());const env=new T.PMREMGenerator(rendu).fromScene(es,.02).texture;
 // materiaux
 const TL=new T.TextureLoader(),att=[];
@@ -111,27 +111,27 @@ const VERS={};
 for(const V of['etage','plain']){const E=V=='etage',L=[['Rue',P(18.5,-6.5,1.6),P(8,5,E?3.2:1.8)],['Entrée',P(14.5,3.2,1.6),P(8,6,E?2.2:1.7)],['Attente',B(6.9,4.6,1.7),B(4,7.6,1.1)],['Direction',B(3.3,4.6,1.7),B(1.2,7.2,.9)],['Réunion',B(4.5,8.5,1.75),B(1.2,11,.8)],['WC professeurs',B(7.05,8.2,1.75),B(5.5,10.3,.75)],['Galerie',B(8.6,6.2,1.7),B(7.6,12,1.3)],['Toilettes enfants',B(4.8,13.6,1.6),B(1,13,.5)]].map(([n,p,c])=>({n,p,c}));
  NOMC[V][0].forEach((n,i)=>L.push({n,...dansClasse(i,.15)}));
  L.push({n:'Cour',p:P(28,2.2,1.6),c:P(12,11,E?2.8:1.6)});
- if(E){L.push({n:'Escalier',p:P(14.3,5.2,1.6),c:P(13.2,12,3)},{n:'2e escalier',p:P(24.2,3.2,1.65),c:P(28.6,10,2.1)},{n:'Coursive',p:B(26.4,13.6,5.2),c:B(9,13.4,4.6)},{n:'2e année',p:B(6.9,11.2,5.25),c:B(2.4,5.5,4.3)});NOMC[V][1].forEach((n,i)=>L.push({n,...dansClasse(i,3.65)}))}
+ if(E){L.push({n:'Escalier',p:P(14.3,5.2,1.6),c:P(13.2,12,3)},{n:'2e escalier',p:P(24.2,9.6,1.65),c:P(28.2,6.4,1.5)},{n:'Coursive',p:B(26.4,13.6,5.2),c:B(9,13.4,4.6)},{n:'2e année',p:B(6.9,11.2,5.25),c:B(2.4,5.5,4.3)});NOMC[V][1].forEach((n,i)=>L.push({n,...dansClasse(i,3.65)}))}
  else L.push({n:'Préau',p:B(28.2,21.4,1.6),c:B(20,5,1.3)});
  const m2='51,3 m²',N0=[['Direction','12,4 m²',B(1.9,6.1,3.4),'Direction'],['Attente','12,6 m²',B(5.5,6.1,3.4),'Attente'],['Réunion','16,4 m²',B(2.5,9.8,3.4),'Réunion'],['WC profs','7,8 m²',B(6.1,9.8,3.4),'WC professeurs'],['Toilettes','13,4 m²',B(2.7,13.1,3.4),'Toilettes enfants'],...NOMC[V][0].map((n,i)=>[n,m2,B(cx(i),18.4,3.4),n]),['Cour','',P(20,4,0),'Cour']],N1=E?[['2e année',m2,B(3.75,7.9,6.8),'2e année'],['Toilettes','13,4 m²',B(2.7,13.1,6.8),'Toilettes enfants',3.5],...NOMC[V][1].map((n,i)=>[n,m2,B(cx(i),18.4,6.8),n]),['Coursive','2 m',B(17,13.5,3.8),'Coursive'],['Escalier 1','',B(13,9.6,1.2),'Escalier'],['Escalier 2','',B(27.9,7.5,1.4),'2e escalier']]:[];
  if(!E)N0.push(['Préau','67 m²',B(25.5,17,3.4),'Préau']);
  VERS[V]={L,N0,N1,max:E?9:3,surf:[[(E?9:3)+' classes','51,3 m² chacune'],['Direction','12,4 m²'],['Attente de la direction','12,6 m²'],['Réunion / professeurs','16,4 m²'],['WC des professeurs','7,8 m²'],[E?'Toilettes enfants, 1 par niveau':'Toilettes enfants',E?'13,4 m² chacune':'13,4 m²'],...(E?[]:[['Préau couvert','67 m²']])]}}
 let ver='',L=VERS.etage.L;
 // modes
-const MODES=[['Extérieur','ext',['coupe0','coupe1']],['Étage ouvert','etage',['toit','coupe0']],['Rez-de-chaussée ouvert','rdc',['toit','r1','dalle1','coupe1']],['Visite à pied','pied',['coupe0','coupe1']]];
-let mode='',yaw=0,pit=0,vol=null;const orb=new OrbitControls(cam,rendu.domElement);Object.assign(orb,{enableDamping:true,dampingFactor:.08,maxPolarAngle:1.5,minDistance:6,maxDistance:95,zoomToCursor:false});
+const MODES=[['Extérieur','ext',['coupe0','coupe1']],['Étage','etage',['toit','coupe0']],['Rez-de-chaussée','rdc',['toit','r1','dalle1','coupe1']],['À pied','pied',['coupe0','coupe1']]];
+let mode='',yaw=0,pit=0,vol=null;const orb=new OrbitControls(cam,rendu.domElement);Object.assign(orb,{enableDamping:true,dampingFactor:.08,maxPolarAngle:1.5,minDistance:6,maxDistance:140,zoomToCursor:false});
 let aideT;function aide(t){$('aide').textContent=t;$('aide').style.opacity=1;clearTimeout(aideT);aideT=setTimeout(()=>$('aide').style.opacity=0,6500)}
-const DEP=()=>innerWidth<innerHeight?1.55:1;
+const haut=()=>cam.aspect<.9,DEP=m=>Math.max(1,(m=='ext'?1.6:1)/cam.aspect);
 function mettre(m,garde){if(m==mode)return;const avant=mode;mode=m;const def=MODES.find(x=>x[1]==m);for(const g in groupes)groupes[g].visible=!def[2].includes(g);rendu.shadowMap.needsUpdate=true;
  $('modes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m));orb.enabled=m!='pied';cam.fov=m=='pied'?68:42;cam.updateProjectionMatrix();
  if(m=='pied'){if(!garde)aller(1);return}
  $('lieux').querySelectorAll('button').forEach(b=>b.removeAttribute('aria-current'));
- if(avant==''||avant=='pied'||m!='ext'){const k=DEP();orb.target.copy(m=='ext'?P(14.5,9.5,2.4):P(14.8,11,1));const d=m=='ext'?new T.Vector3(11.5,10.5,30.5):new T.Vector3(18,27,26);cam.position.copy(orb.target).addScaledVector(d,k*(m=='ext'?.86:.98))}
+ if(avant==''||avant=='pied'||m!='ext'){const k=DEP(m);orb.target.copy(m=='ext'?P(14.5,9.5,2.4):P(14.8,11,1));const d=m=='ext'?new T.Vector3(11.5,10.5,30.5):haut()?new T.Vector3(21,33,7):new T.Vector3(18,27,26);cam.position.copy(orb.target).addScaledVector(d,k*(m=='ext'?.86:.98))}
  noms(m=='etage'?VERS[ver].N1:m=='rdc'?VERS[ver].N0:[]);aide(tel?'Un doigt pour tourner, deux doigts pour zoomer':'Glisser pour tourner, molette pour zoomer')}
 function regarde(c){const d=c.clone().sub(cam.position);yaw=Math.atan2(-d.x,-d.z);pit=Math.atan2(d.y,Math.hypot(d.x,d.z))}
 function aller(i,dz=0){const v=L[i];$('noir').style.opacity=1;setTimeout(()=>{if(mode!='pied')mettre('pied',1);noms([]);vol=null;const o=new T.Vector3(0,dz,0);cam.position.copy(v.p).add(o);regarde(v.c.clone().add(o));$('noir').style.opacity=0},220);
  $('lieux').querySelectorAll('button').forEach((b,k)=>{if(k==i){b.setAttribute('aria-current','true');b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}else b.removeAttribute('aria-current')});aide(tel?'Touche le sol ou une porte pour avancer, glisse pour regarder':'Clique le sol ou une porte pour avancer, flèches du clavier pour marcher')}
-let etiq=[];function noms(l){$('noms').replaceChildren();etiq=l.map(([a,b,p,n,dz])=>{const e=document.createElement('button');e.append(a);if(b){const s=document.createElement('small');s.textContent=b;e.append(s)}e.onclick=()=>aller(L.findIndex(x=>x.n==n),dz||0);$('noms').append(e);return[e,p]})}
+let etiq=[];function noms(l){$('noms').replaceChildren();etiq=[...l].sort((a,b)=>(b[1]=='51,3 m²')-(a[1]=='51,3 m²')).map(([a,b,p,n,dz])=>{const e=document.createElement('button');e.append(a);if(b){const s=document.createElement('small');s.textContent=b;e.append(s)}e.onclick=()=>aller(L.findIndex(x=>x.n==n),dz||0);$('noms').append(e);return[e,p]})}
 function barres(){$('modes').replaceChildren();$('lieux').replaceChildren();
  MODES.forEach(([t,m])=>{if(ver=='plain'&&m=='etage')return;const b=document.createElement('button');b.textContent=ver=='plain'&&m=='rdc'?'Toit ouvert':t;b.dataset.m=m;b.onclick=()=>mettre(m);$('modes').append(b)});
  L.forEach(({n},i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>aller(i);$('lieux').append(b)});
@@ -161,7 +161,8 @@ let av=performance.now(),expo=1;const EXT=1.45,INT=1.5,v3=new T.Vector3();
 function image(t){const dt=Math.min(.05,(t-av)/1000);av=t;
  if(mode=='pied'){marche(dt);if(vol){vol.t+=dt/vol.d;const k=Math.min(1,vol.t),s=k*k*(3-2*k);cam.position.lerpVectors(vol.a,vol.b,s);if(k==1)vol=null}cam.rotation.set(pit,yaw,0,'YXZ')}else orb.update();
  expo+=((mode=='pied'&&dedans(cam.position)?INT:EXT)-expo)*Math.min(1,dt*4);rendu.toneMappingExposure=expo;ciel.position.copy(cam.position);rendu.render(sc,cam);
- for(const[e,p]of etiq){v3.copy(p).project(cam);e.style.transform=`translate(${(v3.x*.5+.5)*lar}px,${(.5-v3.y*.5)*hau}px) translate(-50%,-50%)`}
+ const pl=[];for(const q of etiq){const e=q[0];v3.copy(q[1]).project(cam);const x=(v3.x*.5+.5)*lar,y0=(.5-v3.y*.5)*hau,w=(q[2]??=e.offsetWidth)/2+2,g=(q[3]??=e.offsetHeight)/2+2;
+  const y=v3.z<1?[0,-14,14,-26,26].map(d=>y0+d).find(y=>!pl.some(o=>Math.abs(o[0]-x)<o[2]+w&&Math.abs(o[1]-y)<o[3]+g)):undefined,libre=y!==undefined;if(libre)pl.push([x,y,w,g]);e.style.visibility=libre?'visible':'hidden';e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`}
  requestAnimationFrame(image)}
 let occupe=0;
 async function charger(q){if(occupe||q==ver)return;occupe=1;$('cb').style.width='0';$('charge').style.display='grid';$('charge').style.opacity=1;
@@ -171,7 +172,7 @@ try{const b=await lit(q+'.bin');
  for(const d of b.pieces){const m=new T.Mesh(geo(bb,d),mat(d.m));m.userData.g=d.g;m.castShadow=!['verre','led'].includes(d.m)&&d.g!='fond';m.receiveShadow=d.m!='verre';if(d.m=='verre')m.renderOrder=2;m.matrixAutoUpdate=false;grp(d.g).add(m);if(d.m!='led'&&!d.g.startsWith('coupe'))touche.push(m)}
  const vb=b.b2,X=new T.Matrix4();for(const d of b.plantes){const m=new T.InstancedMesh(geo(vb,d),matP(d.m),d.x.length);d.x.forEach((a,i)=>m.setMatrixAt(i,X.fromArray(a)));m.castShadow=!d.m.startsWith('grass');m.receiveShadow=true;grp('veg').add(m)}
  const lance=!ver;ver=q;L=VERS[q].L;vol=null;barres();taille();const m=mode&&mode!='pied'&&!(q=='plain'&&mode=='etage')?mode:'ext';mode='';mettre(m);rendu.shadowMap.needsUpdate=true;
- $('cb').style.width='100%';$('charge').style.opacity=0;setTimeout(()=>{$('charge').style.display='none'},650);if(lance)requestAnimationFrame(image);window.__pret=q;window.__v={cam,aller,mettre,charger,n:x=>L.findIndex(l=>l.n==x)}}
+ $('cb').style.width='100%';$('charge').style.opacity=0;setTimeout(()=>{$('charge').style.display='none'},650);if(lance)requestAnimationFrame(image);window.__pret=q;window.__v={cam,aller,regarde,mettre,charger,n:x=>L.findIndex(l=>l.n==x)}}
 catch(e){console.error(e);$('ct').textContent='La maquette n’a pas pu se charger. Vérifie la connexion puis recharge la page.'}occupe=0}
 $('v').onclick=e=>{const q=e.target.dataset.v;if(q)charger(q)};
 T.DefaultLoadingManager.onLoad=()=>{rendu.shadowMap.needsUpdate=true};
