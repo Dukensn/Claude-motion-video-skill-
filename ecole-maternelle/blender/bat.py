@@ -9,7 +9,7 @@ NB=4 if ET else 3
 org(.5,-1.0)
 def levels(z,g,up):
     grp(g);H=(C1 if up else C0)
-    wz=(z+.9,z+2.45);W='stucco'
+    wz=(z+.9,z+2.6);W='stucco'
     # aile gauche
     ow=[(1.0,2.9,*wz),(4.5,6.5,*wz)]
     wall(W,'x',4,4.25,0,7.5,z,H,ow)
@@ -18,7 +18,7 @@ def levels(z,g,up):
     wall(W,'y',0,.25,4.25,22.33,z,H,ow)
     for o in ow:window('y',.03,.2,*o)
     # mur cote cour de l'aile gauche
-    if up: ds=[(7.85,8.8)];ws=[(9.5,11.3,*wz)];gd=[]
+    if up: ds=[(7.7,9.0),(9.95,11.25)];ws=[];gd=[]   # 2 portes de 1,20 m par classe
     else: ds=[(8.2,9.15)];ws=[(9.7,11.2,z+1.7,z+2.45)];gd=[(5.1,7.4,z,z+2.85)]
     ops=[(a,b,z,z+2.6) for a,b in ds]+ws+gd+[(11.95,14.3,z,z+2.75)]
     wall(W,'y',7.25,7.5,4.25,14.5,z,H,ops)
@@ -30,21 +30,24 @@ def levels(z,g,up):
         bx('verre','y',c-.006,c+.006,a+t,b-t,z+.05,zt-t)
         for e in(-.12,.12):beam('inox',(c+.1,(a+b)/2+e,z+.85),(c+.1,(a+b)/2+e,z+1.5),.03)
     # aile arriere
-    ds=[(5.8,6.75)]+[(q+.6,q+1.55) for q in(7.4,14.55,21.7)[:NB-1]];ws=[(q+2.7,q+5.2,*wz) for q in(7.4,14.55,21.7)[:NB-1]]
+    ds=[(5.4,6.7)]+[(q+a,q+a+1.3) for q in(7.4,14.55,21.7)[:NB-1] for a in(.35,5.35)];ws=[(q+2.2,q+4.8,*wz) for q in(7.4,14.55,21.7)[:NB-1]]
     ops=[(a,b,z,z+2.6) for a,b in ds]+ws
     wall(W,'x',14.5,14.75,.25,XE-.25,z,H,ops)
     for a,b in ds:door('x',14.52,14.73,a,b,z)
     for o in ws:window('x',14.55,14.7,*o)
-    ow=[(q+a,q+a+2,*wz) for q in(.25,7.4,14.55,21.7)[:NB] for a in(1.0,4.0)]
+    ow=[(q+a,q+a+2.6,*wz) for q in(.25,7.4,14.55,21.7)[:NB] for a in(.6,3.8)]
     wall(W,'x',22.08,22.33,.25,XE-.25,z,H,ow)
     for o in ow:window('x',22.12,22.29,*o)
     ow=[(17.0,18.9,*wz)]
     wall(W,'y',XE-.25,XE,14.5,22.33,z,H,ow)
     for o in ow:window('y',XE-.2,XE-.03,*o)
     # cloisons
-    for x in(7.25,14.40,21.55)[:NB-1]:wall(W,'y',x,x+.15,14.75,22.08,z,H)
+    # 2e sortie de la classe du coin : porte vers la classe voisine
+    for x in(7.25,14.40,21.55)[:NB-1]:wall(W,'y',x,x+.15,14.75,22.08,z,H,[(20.4,21.7,z,z+2.15)] if x==7.25 else [])
+    door('y',7.25,7.40,20.4,21.7,z,top=0)
     wall(W,'x',11.58,11.73,.25,7.25,z,H)
-    wall(W,'y',5.10,5.25,11.73,14.5,z,H,[(12.9,13.8,z,z+2.15)])
+    wall(W,'y',5.10,5.25,11.73,14.5,z,H,[(12.2,13.2,z,z+2.15)])
+    wall(W,'y',2.05,2.15,11.73,14.5,z,H,[(12.2,13.1,z,z+2.15)]);door('y',2.05,2.15,12.2,13.1,z,top=0,plein=True)   # espace garcons
     if not up:
         wall(W,'x',7.90,8.05,.25,7.25,z,H,[(3.9,4.8,z,z+2.15)]);door('x',7.9,8.05,3.9,4.8,z,top=0)
         wall(W,'y',3.65,3.80,4.25,7.90,z,H,[(6.6,7.5,z,z+2.15)]);door('y',3.65,3.8,6.6,7.5,z,top=0)
@@ -58,7 +61,8 @@ grp('rdc')
 # soubassement et galerie
 box('dalle',-.02,3.98,0,7.52,22.35,.15);box('dalle',7.52,14.48,0,XE+.02,22.35,.15)
 box('dalle',7.5,4.0,0,9.5,14.5,.15);box('dalle',9.5,12.5,0,XE,14.5,.15)
-box('dalle',7.5,3.3,0,9.85,4.0,.15);box('dalle',9.5,4,0,9.85,7.3,.15);box('dalle',7.3,2.95,0,10.2,3.3,.075);box('dalle',9.85,3.3,0,10.2,7.3,.075)
+box('dalle',7.5,3.3,0,9.85,4.0,.15);box('dalle',9.5,4,0,9.85,7.3,.15);box('dalle',7.3,2.95,0,10.2,3.3,.075);box('dalle',9.85,4.65,0,10.2,7.3,.075)
+prism('dalle',[(9.85,0),(9.85,.15),(11.75,.004),(11.75,0)],'y',3.3,4.6)   # rampe d'acces, pente 8 %
 # poteaux
 cols=[(9.2,7.5),(9.2,12.5),(14.3,12.5),(21.45,12.5)]+([(28.65,12.5)] if ET else [])
 for x,y in cols:
@@ -80,7 +84,7 @@ def slats(ax,f,a0,a1,holes):
         for h0,h1,z0,z1 in holes:
             if b>h0 and a<h1: segs=[(zb,z0),(z1,zt)]
         for r,s in segs: bx('bardage',ax,*( (f-.06,f) if ax=='x' else (f,f+.06)),a,b,r,s)
-ho=[(.93,2.97,ZB+.83,ZB+2.52),(4.43,6.57,ZB+.83,ZB+2.52)]
+ho=[(.93,2.97,ZB+.83,ZB+2.67),(4.43,6.57,ZB+.83,ZB+2.67)]
 wall('fondbois','x',3.96,4.0,0,7.54,zb,zt,[(h[0]+.03,h[1]-.03,h[2]+.03,h[3]-.03) for h in ho]);slats('x',3.96,0,7.58,ho)
 box('fondbois',7.5,4.0,zb,7.54,YB,zt);slats('y',7.54,3.9,YB,[])
 for h0,h1,z0,z1 in ho:
@@ -88,8 +92,8 @@ for h0,h1,z0,z1 in ho:
 if ET:
     # garde-corps
     z=F1
-    rail((9.38,7.62,z),(9.38,10.95,z));rail((7.56,7.58,z),(9.38,7.58,z))
-    rail((9.5,12.58,z),(27.15,12.58,z));rail((XE-.12,12.6,z),(XE-.12,14.5,z))
+    rail((9.38,7.62,z),(9.38,10.95,z),1.3);rail((7.56,7.58,z),(9.38,7.58,z),1.3)
+    rail((9.5,12.58,z),(27.15,12.58,z),1.3);rail((XE-.12,12.6,z),(XE-.12,14.5,z),1.3)
     # escalier : volee basse vers la rue, palier, volee haute le long de l'aile arriere
     grp('rdc');n=11;r=F1/22;g=.28;zp=n*r;xa,xb=12.3,13.8
     def flight(p0,d,z0,wa,wb,ax):
@@ -107,16 +111,16 @@ if ET:
     box('stucco',xb-.15,8.9,0,xb-.002,12.44,.02)
     prism('stucco',[(9.0,0),(12.44,0),(12.44,zp-.2),(11.0,zp-.2),(8.95,.36)],'x',xb-.14,xb-.01)
     s0=11.0-10*g
-    rail((xa+.05,s0+.05,r),(xa+.05,11.0,zp+.02),1.0);rail((xb-.05,s0+.05,r),(xb-.05,11.0,zp+.02),1.0)
-    rail((xb-.05,11.0,zp),(xb-.05,12.4,zp),1.0);rail((xb-.05,12.4,zp),(xa,12.4,zp),1.0)
-    rail((12.3,11.05,zp+.05),(9.5,11.05,F1),1.0);rail((12.3,12.4,zp+.05),(9.55,12.4,F1),1.0)
+    rail((xa+.05,s0+.05,r),(xa+.05,11.0,zp+.02),1.1);rail((xb-.05,s0+.05,r),(xb-.05,11.0,zp+.02),1.1)
+    rail((xb-.05,11.0,zp),(xb-.05,12.4,zp),1.1);rail((xb-.05,12.4,zp),(xa,12.4,zp),1.1)
+    rail((12.3,11.05,zp+.05),(9.5,11.05,F1),1.1);rail((12.3,12.4,zp+.05),(9.55,12.4,F1),1.1)
     # 2e escalier (secours) : bout droit de la coursive, droit, le long du mur de cloture
     ea,eb=27.2,28.6;y0=5.7;y1=y0+10*g;y2=9.7
     flight(y0,1,0,ea,eb,'x');box('beton',ea,y1+.02,zp-.2,eb,y2+.05,zp);flight(y2,1,zp,ea,eb,'x')
     for x in(ea+.01,eb-.14):prism('stucco',[(y0+.35,0),(y2+.9,0),(y2+.9,zp+.25),(y2+.25,zp-.2),(y1,zp-.2),(y0+.35,.03)],'x',x,x+.13)
     box('stucco',ea+.14,y2+.77,0,eb-.14,y2+.9,zp+.2)
     for x in(ea+.05,eb-.05):
-        rail((x,y0+.05,r),(x,y1,zp+.02),1.0);rail((x,y1,zp),(x,y2,zp),1.0);rail((x,y2+.05,zp+r),(x,12.5,F1),1.0)
+        rail((x,y0+.05,r),(x,y1,zp+.02),1.1);rail((x,y1,zp),(x,y2,zp),1.1);rail((x,y2+.05,zp+r),(x,12.5,F1),1.1)
 # toiture
 grp('toit');T0=ZC;TOP=T0+.30
 box('beton',-.3,3.55,T0,7.85,14.5,TOP);box('beton',7.85,7.2 if ET else 3.55,T0,9.6,14.5,TOP-.03);box('beton',-.05,14.5,T0,XE,22.38,TOP);box('beton',9.6,12.4,T0,XE+.25,14.5,TOP-.03);box('beton',XE,14.5,T0,XE+.25,22.38,TOP-.03)

@@ -50,7 +50,7 @@ A.append(axis(1, 'Présentation générale du projet',
  + field('Justification', 'Quel problème l\'école résout-elle ? Pourquoi maintenant ? Pourquoi vous ?', 6)
  + field('Objectif général', 'Une seule phrase : ce que le projet veut changer.', 3)
  + field('Objectifs spécifiques', 'Mesurables et datés. Exemple : « accueillir 104 enfants de 3 à 6 ans dès la rentrée … ».', 7)
- + field('Localisation', 'Adresse, terrain (30 m × 22 m), accès, routes, voisinage, distance des quartiers desservis.', 5)
+ + field('Localisation', 'Quartiers desservis, distance à pied, routes, voisinage. Repères du ministère : 300 m pour une maternelle, 1 km pour la 1re à la 6e année.', 5)
  + field('Bénéficiaires', 'Enfants (combien, quel âge), familles, enseignants, communauté. Bénéficiaires directs et indirects.', 5)
  + field('Porteurs du projet et partenaires pressentis', 'Noms, rôles, expérience utile de chacun.', 5),
  'Chapitre 1 du dossier complet de présentation du projet.'))
@@ -79,7 +79,7 @@ A.append(axis(3, 'Étude de marché et faisabilité',
 
 A.append(axis(4, 'Planification des effectifs scolaires',
  'Fixer combien d\'enfants, dans quelles classes, et comment l\'effectif évolue sur 5 ans.',
- ['Partez du bâtiment : l\'avant-projet a deux versions. Avec étage : 9 classes (3 maternelles et 6 années fondamentales). Sans étage : 3 maternelles. Chaque classe mesure 7,00 × 7,33 m (51,3 m²).', 'Décidez du nombre d\'élèves par classe, puis calculez la capacité.', 'Projetez sur 5 ans, une classe de plus chaque année dans la version avec étage.'],
+ ['Partez du bâtiment : l\'avant-projet a deux versions. Avec étage : 9 classes (3 maternelles et 6 années fondamentales). Sans étage : 3 maternelles. Chaque classe mesure 7,00 × 7,33 m (51,3 m²).', 'Consignes du ministère : 25 enfants au plus par classe de maternelle ; 4,3 m² de terrain par élève, soit 153 élèves (6 classes) sur 660 m². Au-delà, il faut son accord.', 'Décidez du nombre d\'élèves par classe, puis calculez la capacité.', 'Projetez sur 5 ans, une classe de plus chaque année dans la version avec étage.'],
  prefilled('Niveaux et classes (année 1)', 'Complétez les colonnes vides.', ['Niveau', 'Âge', 'Nb de classes', 'Élèves / classe', 'Total'],
    [['Maternelle 1', '3 ans', '', '', ''], ['Maternelle 2', '4 ans', '', '', ''], ['Maternelle 3', '5 ans', '', '', ''], ['1re année', '6 ans', '', '', ''], ['TOTAL', '', '', '', '']])
  + field('Capacité totale et hypothèses', 'Capacité maximale du bâtiment, taux de remplissage visé, horaires (matin seul / journée).', 4)
@@ -90,7 +90,7 @@ A.append(axis(4, 'Planification des effectifs scolaires',
 
 A.append(axis(5, 'Projet pédagogique',
  'Décrire ce que les enfants apprennent, comment, et comment on suit leurs progrès.',
- ['Appuyez-vous sur le programme officiel du préscolaire (MENFP) ; notez ce que vous ajoutez.', 'Écrivez une journée type minute par minute.', 'Pensez aux parents : comment seront-ils informés et impliqués ?'],
+ ['Appuyez-vous sur le programme officiel du préscolaire (MENFP) ; notez ce que vous ajoutez. Le ministère demande d\'enseigner d\'abord en créole.', 'Écrivez une journée type minute par minute.', 'Pensez aux parents : comment seront-ils informés et impliqués ?'],
  field('Programme éducatif', 'Référentiel suivi et domaines : langage, pré-lecture, pré-calcul, éveil, motricité, valeurs…', 6)
  + field('Méthodes d\'apprentissage', 'Jeu, ateliers, chant, histoires, coins d\'activités, travail en petits groupes…', 5)
  + field('Langues d\'enseignement', 'Place du créole et du français à chaque niveau ; autres langues éventuelles.', 3)
@@ -103,12 +103,12 @@ A.append(axis(5, 'Projet pédagogique',
 A.append(axis(6, 'Conception architecturale',
  'Valider le plan du bâtiment et du terrain à partir de l\'avant-projet 3D.',
  ['Ayez sous les yeux le dossier ingénieur (plans des deux versions) et la maquette 3D.', 'Passez pièce par pièce : usage, surface, nombre d\'enfants, lumière, ventilation.', 'Notez chaque modification demandée avec sa raison.'],
- field('Étude du terrain', 'Titre de propriété, bornage, pente, nature du sol, risque d\'inondation, accès, eau et électricité disponibles.', 6)
+ field('Étude du terrain', 'Pente, nature du sol, risque d\'inondation, accès, eau et électricité disponibles.', 6)
  + field('Plan de masse', 'Implantation du bâtiment en L, cour, préau, entrées, clôture ; modifications souhaitées.', 4)
  + field('Salles et surfaces', 'Classes (7,00 × 7,33 m), direction, salle d\'attente, salle de réunion des professeurs, WC des professeurs, toilettes des enfants… À garder, modifier, ajouter ?', 6)
- + field('Sanitaires', 'Nombre de WC et lavabos enfants / adultes, WC adapté, eau, entretien.', 4)
+ + field('Sanitaires', 'Consignes : 1 WC pour 20 filles, 1 WC pour 40 garçons, 1 urinoir pour 20 garçons, 1 lavabo pour 20 élèves, 1 WC pour fauteuil roulant par bloc.', 4)
  + field('Espaces de jeux et cour', 'Surface, revêtement, ombre, jeux éventuels, potager.', 4)
- + field('Circulation, accessibilité et sécurité', 'Deux escaliers, coursive, garde-corps, évacuation, accès handicapés, contrôle des entrées.', 4)
+ + field('Circulation, accessibilité et sécurité', 'Consignes : 2 portes de 1,20 m par classe, 2 escaliers, garde-corps de 1,10 m au moins, une rampe. Contrôle des entrées.', 4)
  + field('Construire en une fois ou par étapes', 'Option A : tout en une fois. Option B : le rez-de-chaussée d\'abord (4 classes), puis l\'étage. Option C : sans étage. Choix et conséquences.', 4)
  + frame('Croquis / modifications', 'Dessinez ici les changements à reporter sur les plans.', 70),
  'Plans architecturaux validés (plan de masse, plans des niveaux, coupes, façades).'))
@@ -137,7 +137,7 @@ A.append(axis(8, 'Équipements et aménagement',
 
 A.append(axis(9, 'Organisation administrative et juridique',
  'Donner à l\'école une existence légale et des règles de fonctionnement claires.',
- ['Listez toutes les autorisations et qui doit les délivrer ; vérifiez auprès des autorités concernées.', 'Décidez qui prend quelles décisions (gouvernance).', 'Rédigez les grandes lignes du règlement intérieur.'],
+ ['Listez toutes les autorisations et qui doit les délivrer ; vérifiez auprès des autorités concernées.', 'Pour le ministère (DDE de l\'Ouest) : autorisation d\'ouverture, permis de fonctionner (3 ans) et permis de diriger.', 'Décidez qui prend quelles décisions (gouvernance).', 'Rédigez les grandes lignes du règlement intérieur.'],
  field('Statut juridique', 'Entreprise, fondation, association, école congréganiste… Avantages et contraintes du choix.', 4)
  + table('Autorisations et démarches', 'Ministère (MENFP), mairie, permis de construire, fiscalité…', ['Autorisation', 'Organisme', 'Documents demandés', 'Délai', 'Statut'], 7)
  + field('Gouvernance', 'Conseil d\'administration, direction, comité de parents ; qui décide quoi.', 4)
@@ -158,7 +158,7 @@ A.append(axis(11, 'Étude financière et budgétaire',
  'Chiffrer ce que coûte le projet et ce qu\'il rapporte, pour savoir s\'il tient debout.',
  ['Reprenez les chiffres des axes 4, 6, 7, 8 et 10.', 'Indiquez la monnaie utilisée (HTG ou USD) et la date des prix.', 'Calculez le nombre d\'élèves qu\'il faut pour couvrir les charges (seuil de rentabilité).'],
  table('Coût de construction', 'Selon le devis de l\'ingénieur / entrepreneur.', ['Lot', 'Montant', 'Remarques'], 8, ['40%', '25%', '35%'])
- + table('Autres investissements de départ', 'Terrain, études, autorisations, équipements, fonds de roulement…', ['Poste', 'Montant', 'Remarques'], 6, ['40%', '25%', '35%'])
+ + table('Autres investissements de départ', 'Études, autorisations, équipements, fonds de roulement…', ['Poste', 'Montant', 'Remarques'], 6, ['40%', '25%', '35%'])
  + table('Charges annuelles de fonctionnement', 'Salaires, loyer éventuel, électricité, eau, entretien, fournitures, assurance…', ['Charge', 'Par mois', 'Par an'], 8)
  + table('Recettes annuelles', 'Frais d\'inscription, scolarité, uniformes, dons…', ['Source', 'Prix', 'Nb d\'élèves', 'Total / an'], 6)
  + field('Trésorerie, seuil de rentabilité et conclusion', 'Mois difficiles (rentrée, vacances), nombre d\'élèves pour équilibrer, résultat prévu.', 5),

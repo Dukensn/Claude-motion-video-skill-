@@ -51,12 +51,12 @@ B.append(block('C', '0:40 → 0:55 (15 min)', 'Pédagogie et bâtiment', '5, 6 e
 B.append(block('D', '0:55 → 1:15 (20 min)', 'Équipement, juridique et équipe', '8, 9 et 10', 'Savoir ce qu\'il faut et qui le fait.',
   field('Équipements indispensables le jour de l\'ouverture', '', 2)
   + opts('Statut juridique envisagé', ['Entreprise', 'Fondation', 'Association', 'École religieuse'])
-  + table('Autorisations à obtenir', ['Autorisation', 'Organisme', 'Qui s\'en occupe ?'], 3, ['Autorisation de fonctionnement', 'Permis de construire', ''])
+  + table('Autorisations à obtenir', ['Autorisation', 'Organisme', 'Qui s\'en occupe ?'], 3, ['Ouverture, permis de fonctionner et de diriger', 'Permis de construire', ''])
   + table('Équipe à l\'ouverture', ['Poste', 'Nombre', 'Salaire mensuel estimé'], 5, ['Directeur(trice)', 'Professeurs', 'Aides de maternelle', 'Secrétaire / caisse', 'Entretien / gardien'])))
 
 B.append(block('E', '1:15 → 1:35 (20 min)', 'L\'argent', '11 et 12', 'Avoir un premier ordre de grandeur, même approximatif.',
   opts('Monnaie de travail', ['Gourdes (HTG)', 'Dollars (USD)'], other=False)
-  + table('Besoins (estimation)', ['Poste', 'Montant estimé'], 6, ['Construction', 'Équipements', 'Autorisations / études', 'Recrutement / formation', 'Réserve (au moins 3 mois)', 'TOTAL'], ['65%', '35%'])
+  + table('Besoins (estimation)', ['Poste', 'Montant estimé'], 6, ['Construction', 'Équipements', 'Autorisations / études', 'Recrutement / formation', 'Réserve (combien de mois ?)', 'TOTAL'], ['65%', '35%'])
   + two(field('Frais de scolarité envisagés (par an / par mois)', '', 2), field('Combien d\'élèves pour couvrir les charges ?', '', 2))
   + table('Sources de financement', ['Source', 'Montant', 'Sûr / probable / à chercher'], 4, ['Apport des porteurs', 'Partenaires / dons', 'Crédit', 'Diaspora / autres'])))
 

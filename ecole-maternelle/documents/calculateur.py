@@ -32,86 +32,96 @@ wb.remove(wb.active)
 s=sheet('1 Choix',[52,20,58]);tit(s,'Calculateur financier de l’école','Projet d’école à Léogâne. Remplissez les cases jaunes ; tout le reste se calcule.')
 c(s,'A3','Écrivez les nombres sans espace ni monnaie. Exemple : pour 1 500 gourdes, tapez 1500. Pour 20 %, tapez 20%.',col='5F5850')
 head(s,5,['Nos choix','Réponse','Explication'])
-R=[('Version du plan','Avec étage',None,'Choisir dans la liste : Avec étage ou Sans étage.'),('Monnaie','Gourdes',None,'Gourdes ou Dollars. La même partout.'),('Élèves par classe',26,N,'26 à 30 dans notre plan. Le ministère indique 25 en maternelle.'),('Marge de sécurité',1.5,'0.0','On cherche 1,5 fois le coût estimé.'),
-('Prix de l’inscription, par enfant',None,N,'Une fois par an.'),('Prix de la scolarité, par mois et par enfant',None,N,'Regarder les prix des écoles voisines.'),('Mois payés par les familles',10,N,'De septembre à juin.'),('Autres gains, par enfant et par an',None,N,'Uniformes, livres : seulement ce qui reste après l’achat.'),
-('Part des familles qui ne paient pas',.2,P,'Proposition : 2 familles sur 10. À corriger.'),('Mois de salaire par an',12,N,'12, ou 13 avec un mois de prime.'),('Hausse des dépenses, par an',None,P,'Demander l’avis d’un comptable.'),('Nouveaux frais en année 5',0,P,'La loi de 2017 semble limiter la hausse à 10 % après quatre ans. À confirmer.')]
+# lignes des reponses de la feuille 1
+K=dict(ver=6,mon=7,mat=8,fon=9,marge=10,insc=11,scol=12,mois=13,autres=14,imp=15,msal=16,hausse=17,frais=18)
+V="'1 Choix'!";X=lambda k:f"{V}$B${K[k]}"
+R=[('Version du plan','Avec étage',None,'Choisir dans la liste : Avec étage ou Sans étage.'),('Monnaie','Gourdes',None,'La même partout. Les familles paient en gourdes : c’est la loi.'),
+('Élèves par classe de maternelle',25,N,'Consigne du ministère : 25 au plus pour 50 m². Notre classe : 51,3 m².'),('Élèves par classe de fondamental',26,N,'Notre plan : 26 à 30. Le ministère accepte 40 au plus pour 50 m².'),
+('Marge de sécurité',1.5,'0.0','Notre choix : chercher 1,5 fois le coût.'),('Prix de l’inscription, par enfant',None,N,f'=IF(AND(B12>0,B11>2*B12),"Trop haut : 2 mois de scolarité au plus en maternelle, 3 en fondamental.","Une fois par an. La loi : 2 mois de scolarité au plus en maternelle, 3 en fondamental.")'),
+('Prix de la scolarité, par mois et par enfant',None,N,'À choisir après avoir regardé les écoles voisines.'),('Mois payés par les familles',None,N,'Combien de mois par an ?'),('Autres gains, par enfant et par an',None,N,'Uniformes, livres : seulement ce qui reste après l’achat.'),
+('Part des familles qui ne paient pas',None,P,'Exemple : si 1 famille sur 10 ne paie pas, écrire 10%.'),('Mois de salaire par an',None,N,'12, ou 13 avec un mois de prime.'),('Hausse des dépenses, par an',None,P,'À demander à un comptable.'),('Hausse des prix en année 5',None,P,'La loi : pas avant quatre ans, et 10 % au plus.')]
 for i,(a,v,nf,e) in enumerate(R):
     r=6+i;c(s,f'A{r}',a);inp(s,f'B{r}',v,nf or '@');c(s,f'C{r}',e,col='5F5850',wrap=True)
-for r in range(5,29):s[f'C{r}'].alignment=Alignment(horizontal='left',vertical='center',wrap_text=True,indent=1)
 d=DataValidation(type='list',formula1='"Avec étage,Sans étage"',allow_blank=False);d.showErrorMessage=True;d.error='Choisissez dans la liste.';s.add_data_validation(d);d.add('B6')
 d=DataValidation(type='list',formula1='"Gourdes,Dollars"');s.add_data_validation(d);d.add('B7')
-head(s,19,['Le résultat','','Ce que cela veut dire'])
-V="'1 Choix'!"
-Z=[('Montant à trouver pour l’étape 1',"='2 Construire'!C37",N,'=IF(B20=0,"Remplir la feuille 2 Construire.","Marge de sécurité comprise.")'),('Montant à trouver pour l’étape 2',"='2 Construire'!D37",N,'=IF(B6="Sans étage","Pas d’étape 2 sans étage.","L’étage, à ouvrir en année 2.")'),
-('Argent acquis qui manque pour l’étape 1',"='6 Sources'!B17",N,'=IF(B20=0,"",IF(B22<=0,"L’argent de l’étape 1 est là.","On ne commence pas encore le chantier."))'),
-('Élèves au minimum, année 1',"=IF('4 Six ans'!B19=0,0,'4 Six ans'!B21)",N,'=IF(\'4 Six ans\'!B19=0,"Remplir les prix et les salaires.",IF(B23<=\'4 Six ans\'!B7,"Il y a assez de places : "&\'4 Six ans\'!B7&".","Trop d’élèves pour "&\'4 Six ans\'!B7&" places : monter le prix, baisser les dépenses ou trouver une aide."))'),
-('Gain ou perte, année 1',"='4 Six ans'!B18",N,'=IF(AND(\'4 Six ans\'!B13=0,\'4 Six ans\'!B17=0),"",IF(B24>=0,"L’école paie ses dépenses.","L’école perd de l’argent cette année-là."))'),
-('Caisse la plus basse, année 1',"='5 Caisse'!B11",N,'=IF(B25<0,"Des mois sans argent : prévoir une réserve plus grande.","")')]
+d=DataValidation(type='decimal',operator='between',formula1='0',formula2='0.1',allow_blank=True);d.showErrorMessage=True;d.error='La loi limite la hausse à 10 %.';s.add_data_validation(d);d.add('B18')
+head(s,20,['Le résultat','','Ce que cela veut dire'])
+S4="'4 Six ans'!"
+Z=[('Montant à trouver pour l’étape 1',"='2 Construire'!C36",N,'=IF(B21=0,"Remplir la feuille 2 Construire.","Marge de sécurité comprise.")'),('Montant à trouver pour l’étape 2',"='2 Construire'!E36",N,'=IF(B6="Sans étage","Pas d’étape 2 sans étage.","L’étage, s’il est construit plus tard.")'),
+('Argent acquis qui manque pour l’étape 1',"='6 Sources'!B17",N,'=IF(B21=0,"",IF(B23<=0,"L’argent de l’étape 1 est là.","On ne commence pas encore le chantier."))'),
+('Élèves au minimum, année 1',f"=IF({S4}B20=0,0,{S4}B21)",N,f'=IF({S4}B20=0,"Remplir les feuilles 1, 3 et 4.",IF(B24<={S4}B8,"Il y a assez de places : "&{S4}B8&".","Trop d’élèves pour "&{S4}B8&" places : monter le prix, baisser les dépenses ou trouver une aide."))'),
+('Gain ou perte, année 1',f"={S4}B19",N,f'=IF(AND({S4}B14=0,{S4}B18=0),"",IF(B25>=0,"L’école paie ses dépenses.","L’école perd de l’argent cette année-là."))'),
+('Caisse la plus basse, année 1',"='5 Caisse'!B11",N,'=IF(B26<0,"Des mois sans argent : prévoir une réserve plus grande.","")')]
 for i,(a,f,nf,e) in enumerate(Z):
-    r=20+i;c(s,f'A{r}',a,1);c(s,f'B{r}',f,1,nf=nf,al='right',fill=G);c(s,f'C{r}',e,wrap=True)
-c(s,'A27','Exemple de réponse bien écrite (nombres inventés) :',1);c(s,'A28','Prix de la scolarité, par mois et par enfant');c(s,'B28',1500,nf=N,al='right',it=True);c(s,'C28','Nombre seul, dans la monnaie choisie.',it=True,col='5F5850')
+    r=21+i;c(s,f'A{r}',a,1);c(s,f'B{r}',f,1,nf=nf,al='right',fill=G);c(s,f'C{r}',e,wrap=True)
+c(s,'A28','Exemple de réponse bien écrite (nombre inventé) :',1);c(s,'A29','Prix de la scolarité, par mois et par enfant');c(s,'B29',1500,nf=N,al='right',it=True);c(s,'C29','Nombre seul, dans la monnaie choisie.',it=True,col='5F5850')
+for r in range(5,30):s[f'C{r}'].alignment=Alignment(horizontal='left',vertical='center',wrap_text=True,indent=1)
+for r in (11,):s.row_dimensions[r].height=30
 # ------------------------------------------------ 2 Construire
-for r in range(19,29):s[f'C{r}'].alignment=Alignment(horizontal='left',vertical='center',wrap_text=True,indent=1)
-s=sheet('2 Construire',[46,31,18,18,14]);tit(s,'Combien coûte l’école avant l’ouverture ?','Étape 1 : le rez-de-chaussée, ou tout le bâtiment. Étape 2 : l’étage. D = devis, P = promis, E = estimé.')
+s=sheet('2 Construire',[44,30,17,26,17,12]);tit(s,'Combien coûte l’école avant l’ouverture ?','Les quantités viennent du plan. Étape 1 : le rez-de-chaussée (ou l’école sans étage). Étape 2 : l’étage. D = devis, P = promis, E = estimé.')
 AV=V+'$B$6="Avec étage"'
 def q(a,b):return f'=IF({AV},"{a}","{b}")'
-head(s,4,['Ce qu’il faut payer','Quantité, bâtiment entier','Étape 1','Étape 2','D, P ou E'])
-BL=[('A. Terrain et papiers',[('Terrain : achat, titre, notaire, arpentage','660 m²'),('Étude de sol',''),('Plans et calculs de l’ingénieur',q('610 m² bâtis','250 m² bâtis')),('Permis de construire',''),('Création de l’école, autorisation','')]),
-('B. Construction',[('Préparation et fondations',q('305 m² au sol','250 m² au sol')),('Poteaux, poutres et dalles',q('749 m² de dalles','379 m² de dalles')),('Murs et crépissage',q('706 m² (une face)','322 m² (une face)')),('Étanchéité du toit',q('374 m²','379 m²')),('Escaliers et garde-corps',q('2 escaliers, 56 m de garde-corps','aucun')),('Portes et fenêtres',q('13 portes, 40 fenêtres','7 portes, 17 fenêtres')),('Eau, toilettes, citerne, fosse',q('12 WC, 11 lavabos','7 WC, 6 lavabos')),('Électricité',''),('Carrelage et peinture',q('552 m² de sol','225 m² de sol')),('Mur de clôture et portails','104 m'),('Cour, jeux, évacuation de la pluie','environ 300 m²')]),
-('C. Meubles et matériel',[('Tables et chaises d’élèves',q('45 tables, 234 chaises','15 tables, 78 chaises')),('Tableaux, rangements, bureaux',q('9 classes','3 classes')),('Livres et jeux',''),('Direction, attente et réunion','3 pièces'),('Premiers secours et entretien',''),('Panneaux solaires ou groupe','')]),
-('D. Préparer l’ouverture',[('Recrutement et formation',''),('Annonces aux familles',''),('Réserve : au moins 3 mois de dépenses','')])]
+def o(a):return f'=IF({AV},"{a}","")'
+head(s,4,['Ce qu’il faut payer','Quantité, étape 1','Prix, étape 1','Quantité, étape 2','Prix, étape 2','D, P ou E'])
+BL=[('A. Études et papiers',[('Étude de sol','',''),('Plans et calculs de l’ingénieur',q('305 m² bâtis','250 m² bâtis'),o('305 m² bâtis')),('Permis de construire','',''),('Autorisations du ministère','','')]),
+('B. Construction',[('Préparation et fondations',q('305 m² au sol','250 m² au sol'),''),('Poteaux, poutres et dalles',q('375 m² de dalle','379 m² de dalle'),o('374 m² de dalle')),('Murs et crépissage',q('354 m² (une face)','305 m² (une face)'),o('303 m² (une face)')),('Étanchéité du toit',q('selon la date de l’étage','379 m²'),o('374 m²')),('Escaliers et garde-corps',q('2 escaliers, 31 m','aucun'),o('25 m, hauteur 1,30 m')),('Portes et fenêtres',q('13 portes, 20 fenêtres','11 portes, 17 fenêtres'),o('11 portes, 19 fenêtres')),('Eau et toilettes','7 WC, 3 urinoirs, 7 lavabos',o('5 WC, 3 urinoirs, 6 lavabos')),('Robinets à boire, citerne, fosse','',''),('Électricité','',''),('Carrelage et peinture',q('276 m² de sol','225 m² de sol'),o('276 m² de sol')),('Mur de clôture et portails','104 m',''),('Cour, jeux, évacuation de la pluie','environ 300 m²','')]),
+('C. Meubles et matériel',[('Tables et chaises d’élèves',q('4 classes','3 classes'),o('5 classes')),('Tableaux, rangements, bureaux',q('4 classes','3 classes'),o('5 classes')),('Livres et jeux','',''),('Direction, attente et réunion','3 pièces',''),('Premiers secours et entretien','','')]),
+('D. Préparer l’ouverture',[('Recrutement et formation','',''),('Annonces aux familles','',''),('Réserve pour les premiers mois','','')])]
 r=5;T=[]
 dv=DataValidation(type='list',formula1='"D,P,E"');s.add_data_validation(dv)
 for t,rows in BL:
     c(s,f'A{r}',t,1);r+=1;a=r
-    for n,qt in rows:
-        c(s,f'A{r}',n);c(s,f'B{r}',qt,col='5F5850',al='right');inp(s,f'C{r}');inp(s,f'D{r}');inp(s,f'E{r}',nf='@',al='center');dv.add(f'E{r}');r+=1
-    s[f'A{r-1}'].border=Border()
+    for n,q1,q2 in rows:
+        c(s,f'A{r}',n);c(s,f'B{r}',q1,col='5F5850',al='right');inp(s,f'C{r}');c(s,f'D{r}',q2,col='5F5850',al='right');inp(s,f'E{r}');inp(s,f'F{r}',nf='@',al='center');dv.add(f'F{r}');r+=1
     T.append((a,r-1))
 su=lambda k:'='+'+'.join(f'SUM({k}{a}:{k}{b})' for a,b in T)
-r=35;assert T[-1][1]<34,T
-for i,(n,f1,f2) in enumerate([('Total estimé : A + B + C + D',su('C'),f'=IF({AV},{su("D")[1:]},0)'),('Marge de sécurité',f'=C35*({V}$B$9-1)',f'=D35*({V}$B$9-1)'),('MONTANT À TROUVER','=C35+C36','=D35+D36')]):
-    c(s,f'A{r+i}',n);c(s,f'C{r+i}',f1,nf=N,al='right');c(s,f'D{r+i}',f2,nf=N,al='right');tot(s,r+i,1,5)
+r=34;assert T[-1][1]<r,T
+for i,(n,f1,f2) in enumerate([('Total : A + B + C + D',su('C'),f'=IF({AV},{su("E")[1:]},0)'),('Marge de sécurité',f'=C34*({X("marge")}-1)',f'=E34*({X("marge")}-1)'),('MONTANT À TROUVER','=C34+C35','=E34+E35')]):
+    c(s,f'A{r+i}',n);c(s,f'C{r+i}',f1,nf=N,al='right');c(s,f'E{r+i}',f2,nf=N,al='right');tot(s,r+i,1,6)
+c(s,'A37','Si on construit tout en une fois : les deux étapes');c(s,'C37','=C36+E36',nf=N,al='right')
+s.page_setup.orientation='portrait'
 s.freeze_panes='A5'
 # ------------------------------------------------ 3 Chaque mois
-s=sheet('3 Chaque mois',[36,18,11,11,11,11,11,11]);tit(s,'Combien dépense-t-elle chaque mois ?','Écrire le salaire d’une personne. Le nombre de personnes suit la version choisie ; on peut le corriger.')
+s=sheet('3 Chaque mois',[36,18,11,11,11,11,11,11]);tit(s,'Combien dépense-t-elle chaque mois ?','Écrire le salaire d’une personne, puis le nombre de personnes chaque année.')
 head(s,4,['Poste','Salaire par mois']+[f'Année {i}' for i in range(1,7)])
-po=['Direction','Professeurs','Aides de maternelle','Secrétaire et caisse','Entretien','Gardien']
-for i,n in enumerate(po):
+for i,n in enumerate(['Direction','Professeurs','Aides de maternelle','Secrétaire et caisse','Entretien','Gardien']):
     r=5+i;c(s,f'A{r}',n);inp(s,f'B{r}')
-    for y in range(6):
-        k=L(3+y);a=f'{k}{r}'
-        if n=='Professeurs':c(s,a,f"='4 Six ans'!{L(2+y)}5",nf=N,al='right',col='008000')
-        elif n=='Entretien':inp(s,a,f'=IF(AND({AV},{y+1}>1),2,1)')
-        else:inp(s,a,3 if n.startswith('Aides') else 1)
-r=11;c(s,f'A{r}','Personnes');c(s,f'A{r+1}','Salaires par mois')
+    for y in range(6):inp(s,f'{L(3+y)}{r}')
+c(s,'A11','Personnes');c(s,'A12','Salaires par mois')
 for y in range(6):
     k=L(3+y);c(s,f'{k}11',f'=SUM({k}5:{k}10)',nf=N,al='right');c(s,f'{k}12',f'=SUMPRODUCT($B$5:$B$10,{k}5:{k}10)',nf=N,al='right')
 tot(s,11,1,8);tot(s,12,1,8)
-c(s,'A13','Repère : le salaire minimum serait de 1 000 gourdes par jour dans les écoles privées depuis mai 2026, soit 26 000 par mois sur 26 jours. À confirmer.',col='5F5850')
+c(s,'A13','Salaire minimum dans les écoles privées depuis mai 2026 : 1 000 gourdes par jour, soit 26 000 pour 26 jours. À confirmer.',col='5F5850')
 head(s,15,['Autres dépenses','Par mois'])
 for i,n in enumerate(['Électricité, carburant','Eau','Téléphone et internet','Fournitures de classe','Produits de ménage','Petites réparations','Assurance, taxes, banque','Remboursement du prêt']):
     c(s,f'A{16+i}',n);inp(s,f'B{16+i}')
 c(s,'A24','Total des autres dépenses');c(s,'B24','=SUM(B16:B23)',nf=N,al='right');tot(s,24,1,2)
 c(s,'A25','Ces montants sont ceux de l’année 1. La hausse choisie en feuille 1 s’applique ensuite, sauf au prêt.',col='5F5850')
 # ------------------------------------------------ 4 Six ans
-s=sheet('4 Six ans',[42]+[15]*6);tit(s,'Les six premières années','Le remplissage est une proposition : une nouvelle école se remplit petit à petit.')
+s=sheet('4 Six ans',[42]+[15]*6);tit(s,'Les six premières années','Cases jaunes : les classes que vous voulez ouvrir et les élèves que vous attendez.')
 head(s,4,['']+[f'Année {i}' for i in range(1,7)])
-lab={5:'Classes ouvertes',6:'Remplissage des classes',7:'Places',8:'Élèves inscrits',10:'Inscriptions',11:'Scolarité',12:'Autres gains',13:'Entrées, après les impayés',15:'Salaires sur l’année',16:'Autres dépenses sur l’année',17:'Dépenses de l’année',18:'GAIN OU PERTE',19:'Ce qu’un élève rapporte vraiment',21:'Élèves au minimum',22:'Gain ou perte cumulé'}
+lab={5:'Classes de maternelle ouvertes',6:'Classes de fondamental ouvertes',7:'Salles disponibles sans l’étage',8:'Places dans les classes ouvertes',9:'Élèves attendus',10:'Terrain par élève (m²)',11:'Inscriptions',12:'Scolarité',13:'Autres gains',14:'Entrées, après les impayés',16:'Salaires sur l’année',17:'Autres dépenses sur l’année',18:'Dépenses de l’année',19:'GAIN OU PERTE',20:'Ce qu’un élève rapporte vraiment',21:'Élèves au minimum',22:'Gain ou perte cumulé',24:'À vérifier'}
 for r,n in lab.items():c(s,f'A{r}',n)
-rem=[.7,.8,.9,.9,.9,.9]
+d=DataValidation(type='whole',operator='between',formula1='0',formula2='3',allow_blank=True);d.showErrorMessage=True;d.error='Le plan a 3 classes de maternelle.';s.add_data_validation(d);d.add('B5:G5')
+d=DataValidation(type='whole',operator='between',formula1='0',formula2='6',allow_blank=True);d.showErrorMessage=True;d.error='6 classes au plus.';s.add_data_validation(d);d.add('B6:G6')
 for y in range(6):
-    k=L(2+y);m=L(3+y);X=V+'$B$'
-    hf=f'IF({y+1}>=5,1+{X}17,1)';hd=f'(1+{X}16)^{y}'
-    f={5:f'=IF({AV},{4+y},3)',7:f'={k}5*{X}8',8:f'=ROUND({k}7*{k}6,0)',10:f'={k}8*{X}10*{hf}',11:f'={k}8*{X}11*{X}12*{hf}',12:f'={k}8*{X}13',13:f'=SUM({k}10:{k}12)*(1-{X}14)',
-    15:f"='3 Chaque mois'!{m}12*{X}15*{hd}",16:f"=(SUM('3 Chaque mois'!$B$16:$B$22)*{hd}+'3 Chaque mois'!$B$23)*12",17:f'={k}15+{k}16',18:f'={k}13-{k}17',19:f'=IF({k}8=0,0,{k}13/{k}8)',21:f'=IF({k}19=0,0,ROUNDUP({k}17/{k}19,0))',22:f'={k}18' if y==0 else f'={L(1+y)}22+{k}18'}
-    for r,v in f.items():c(s,f'{k}{r}',v,nf=N,al='right')
-    inp(s,f'{k}6',rem[y],P)
-for r in(8,13,17,18,21):tot(s,r,1,7)
+    k=L(2+y);m=L(3+y)
+    hf=f'IF({y+1}>=5,1+{X("frais")},1)';hd=f'(1+{X("hausse")})^{y}'
+    f={7:f'=IF({AV},4,3)',8:f'={k}5*{X("mat")}+{k}6*{X("fon")}',10:f'=IF({k}9=0,0,660/{k}9)',11:f'={k}9*{X("insc")}*{hf}',12:f'={k}9*{X("scol")}*{X("mois")}*{hf}',13:f'={k}9*{X("autres")}',14:f'=SUM({k}11:{k}13)*(1-{X("imp")})',
+    16:f"='3 Chaque mois'!{m}12*{X('msal')}*{hd}",17:f"=(SUM('3 Chaque mois'!$B$16:$B$22)*{hd}+'3 Chaque mois'!$B$23)*12",18:f'={k}16+{k}17',19:f'={k}14-{k}18',20:f'=IF({k}9=0,0,{k}14/{k}9)',21:f'=IF({k}20=0,0,ROUNDUP({k}18/{k}20,0))',22:f'={k}19' if y==0 else f'={L(1+y)}22+{k}19',
+    24:f'=IF({k}9>{k}8,"Plus d’élèves que de places",IF(AND({V}$B$6="Sans étage",{k}5+{k}6>3),"Pas assez de salles",IF({k}9>153,"Accord du ministère",IF({k}5+{k}6>{k}7,"L’étage doit être prêt",""))))'}
+    for r,v in f.items():c(s,f'{k}{r}',v,nf='0.0' if r==10 else N,al='right',wrap=r==24)
+    for r in(5,6,9):inp(s,f'{k}{r}')
+s.row_dimensions[24].height=46
+for r in(9,14,18,19,21):
+    tot(s,r,1,7)
+for y in range(6):s[f'{L(2+y)}9'].fill=J;s[f'{L(2+y)}9'].font=Font(name=F,color='0000FF',bold=True)
 red=Font(name=F,color='C00000',bold=True)
-s.conditional_formatting.add('B18:G18',CellIsRule(operator='lessThan',formula=['0'],font=red));s.conditional_formatting.add('B22:G22',CellIsRule(operator='lessThan',formula=['0'],font=red))
-c(s,'A24','Si « Élèves au minimum » dépasse « Places », l’école ne peut pas payer ses dépenses avec les frais seuls.',col='5F5850')
-c(s,'A25','La construction n’est pas comptée ici : elle est payée avec l’argent des feuilles 2 et 6.',col='5F5850')
+for z in('B19:G19','B22:G22'):s.conditional_formatting.add(z,CellIsRule(operator='lessThan',formula=['0'],font=red))
+for y in range(6):s[f'{L(2+y)}24'].font=red
+c(s,'A26','Consigne du ministère : 4,3 m² de terrain par élève, soit 153 élèves sur 660 m². Au-delà, demander son accord.',col='5F5850')
+c(s,'A27','Si « Élèves au minimum » dépasse les places, l’école ne peut pas payer ses dépenses avec les frais seuls.',col='5F5850')
+c(s,'A28','La construction n’est pas comptée ici : elle est payée avec l’argent des feuilles 2 et 6.',col='5F5850')
 # ------------------------------------------------ 5 Caisse
 s=sheet('5 Caisse',[34]+[11.5]*12);tit(s,'La caisse, mois par mois, la première année','Les familles paient l’inscription en septembre, puis la scolarité chaque mois payé.')
 M=['Sept','Oct','Nov','Déc','Janv','Févr','Mars','Avr','Mai','Juin','Juil','Août'];head(s,4,['']+M)
@@ -119,9 +129,9 @@ c(s,'A5','Argent qui entre');c(s,'A6','Argent qui sort');c(s,'A7','Reste du mois
 inp(s,'B10');c(s,'D10','Écrire la réserve prévue en feuille 2, partie D.',col='5F5850')
 for i in range(12):
     k=L(2+i)
-    a=f"('4 Six ans'!$B$10+'4 Six ans'!$B$12)" if i==0 else '0'
-    c(s,f'{k}5',f"=({a}+IF({i+1}<={V}$B$12,'4 Six ans'!$B$8*{V}$B$11,0))*(1-{V}$B$14)",nf=N,al='right')
-    c(s,f'{k}6',"='4 Six ans'!$B$17/12",nf=N,al='right');c(s,f'{k}7',f'={k}5-{k}6',nf=N,al='right');c(s,f'{k}8',(f'=$B$10+{k}7' if i==0 else f'={L(1+i)}8+{k}7'),nf=N,al='right')
+    a=f"('4 Six ans'!$B$11+'4 Six ans'!$B$13)" if i==0 else '0'
+    c(s,f'{k}5',f"=({a}+IF({i+1}<={X('mois')},'4 Six ans'!$B$9*{X('scol')},0))*(1-{X('imp')})",nf=N,al='right')
+    c(s,f'{k}6',"='4 Six ans'!$B$18/12",nf=N,al='right');c(s,f'{k}7',f'={k}5-{k}6',nf=N,al='right');c(s,f'{k}8',(f'=$B$10+{k}7' if i==0 else f'={L(1+i)}8+{k}7'),nf=N,al='right')
 tot(s,8,1,13);c(s,'B11','=MIN(B8:M8)',1,nf=N,al='right',fill=G)
 s.conditional_formatting.add('B8:M8',CellIsRule(operator='lessThan',formula=['0'],font=red));s.conditional_formatting.add('B11',CellIsRule(operator='lessThan',formula=['0'],font=red))
 # ------------------------------------------------ 6 Sources
@@ -129,7 +139,7 @@ s=sheet('6 Sources',[44,20,18,20]);tit(s,'D’où vient l’argent ?','On commen
 head(s,4,['Source','Montant','Où en est-on ?','Pour quand ?']);dv=DataValidation(type='list',formula1='"Acquis,Promis,À chercher"');s.add_data_validation(dv)
 for i,n in enumerate(['Notre propre argent','Famille et diaspora','Associés','Église, ONG, fondations','Entreprises','Prêt','Autre']):
     r=5+i;c(s,f'A{r}',n);inp(s,f'B{r}');inp(s,f'C{r}',nf='@',al='center');dv.add(f'C{r}');inp(s,f'D{r}',nf='@',al='center')
-for r,n,f in((12,'Total de toutes les sources','=SUM(B5:B11)'),(13,'Dont acquis','=SUMIF(C5:C11,"Acquis",B5:B11)'),(14,'Dont promis','=SUMIF(C5:C11,"Promis",B5:B11)'),(16,'À trouver pour l’étape 1',"='2 Construire'!C37"),(17,'Il manque, argent acquis seulement','=MAX(0,B16-B13)'),(18,'Il manque, étapes 1 et 2',"=MAX(0,B16+'2 Construire'!D37-B13)")):
+for r,n,f in((12,'Total de toutes les sources','=SUM(B5:B11)'),(13,'Dont acquis','=SUMIF(C5:C11,"Acquis",B5:B11)'),(14,'Dont promis','=SUMIF(C5:C11,"Promis",B5:B11)'),(16,'À trouver pour l’étape 1',"='2 Construire'!C36"),(17,'Il manque, argent acquis seulement','=MAX(0,B16-B13)'),(18,'Il manque, étapes 1 et 2',"=MAX(0,B16+'2 Construire'!E36-B13)")):
     c(s,f'A{r}',n);c(s,f'B{r}',f,nf=N,al='right')
 for r in(12,17,18):tot(s,r,1,4)
 wb.save(OUT);print(OUT)

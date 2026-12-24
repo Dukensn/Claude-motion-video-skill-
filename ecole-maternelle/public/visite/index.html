@@ -108,7 +108,7 @@ const cx=i=>3.75+7.15*i;
 const dansClasse=(i,z)=>({p:B(cx(i)-3.0,15.15,z+1.6),c:B(cx(i)+2,20.6,z+.55)});
 const NOMC={etage:[['Maternelle 1','Maternelle 2','Maternelle 3','1re année'],['3e année','4e année','5e année','6e année']],plain:[['Maternelle 1','Maternelle 2','Maternelle 3'],[]]};
 const VERS={};
-for(const V of['etage','plain']){const E=V=='etage',L=[['Rue',P(18.5,-6.5,1.6),P(8,5,E?3.2:1.8)],['Entrée',P(14.5,3.2,1.6),P(8,6,E?2.2:1.7)],['Attente',B(6.9,4.6,1.7),B(4,7.6,1.1)],['Direction',B(3.3,4.6,1.7),B(1.2,7.2,.9)],['Réunion',B(4.5,8.5,1.75),B(1.2,11,.8)],['WC professeurs',B(7.05,8.2,1.75),B(5.5,10.3,.75)],['Galerie',B(8.6,6.2,1.7),B(7.6,12,1.3)],['Toilettes enfants',B(4.8,13.6,1.6),B(1,13,.5)]].map(([n,p,c])=>({n,p,c}));
+for(const V of['etage','plain']){const E=V=='etage',L=[['Rue',P(18.5,-6.5,1.6),P(8,5,E?3.2:1.8)],['Entrée',P(14.5,3.2,1.6),P(8,6,E?2.2:1.7)],['Attente',B(6.9,4.6,1.7),B(4,7.6,1.1)],['Direction',B(3.3,4.6,1.7),B(1.2,7.2,.9)],['Réunion',B(4.5,8.5,1.75),B(1.2,11,.8)],['WC professeurs',B(7.05,8.2,1.75),B(5.5,10.3,.75)],['Galerie',B(8.6,6.2,1.7),B(7.6,12,1.3)],['Toilettes enfants',B(4.85,12.7,1.6),B(2.3,13.2,.7)]].map(([n,p,c])=>({n,p,c}));
  NOMC[V][0].forEach((n,i)=>L.push({n,...dansClasse(i,.15)}));
  L.push({n:'Cour',p:P(28,2.2,1.6),c:P(12,11,E?2.8:1.6)});
  if(E){L.push({n:'Escalier',p:P(14.3,5.2,1.6),c:P(13.2,12,3)},{n:'2e escalier',p:P(24.2,9.6,1.65),c:P(28.2,6.4,1.5)},{n:'Coursive',p:B(26.4,13.6,5.2),c:B(9,13.4,4.6)},{n:'2e année',p:B(6.9,11.2,5.25),c:B(2.4,5.5,4.3)});NOMC[V][1].forEach((n,i)=>L.push({n,...dansClasse(i,3.65)}))}

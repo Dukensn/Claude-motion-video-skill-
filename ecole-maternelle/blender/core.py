@@ -121,7 +121,7 @@ def door(ax,f0,f1,a,b,z0,h=2.15,top=.45,side=1,plein=False):
     else:bx('verre',ax,c-.005,c+.005,g0,g1,z0+.75,z1-.27)
     for e in(-1,1):
         k=(b-t-.09) if side>0 else (a+t+.09);bx('inox',ax,c+e*.03,c+e*.06,k-.06,k+.06,z0+1.02,z0+1.045)
-def rail(p,q,h=1.05,m='alu',step=.115,posts=1.5,base=.09):
+def rail(p,q,h=1.1,m='alu',step=.115,posts=1.5,base=.09):
     p,q=Vector(p),Vector(q);d=q-p;Lh=Vector((d.x,d.y,0)).length;n=max(1,round(Lh/posts));up=Vector((0,0,1))
     beam(m,p+up*h,q+up*h,.05,.045);beam(m,p+up*base,q+up*base,.035,.03);beam(m,p+up*(h-.1),q+up*(h-.1),.03,.025)
     for i in range(n+1):

@@ -3,9 +3,9 @@ import sys
 F='/usr/share/fonts/opentype/inter/Inter-%s.otf';f=lambda n,s:ImageFont.truetype(F%n,s)
 K=56.0;MX,MT,MB=150,215,120;K0=1360*1.4/34
 def portes(up,nb):
-    D=[('x',14.625,5.8,6.75,1)]+[('x',14.625,q+.6,q+1.55,1) for q in(7.4,14.55,21.7)[:nb-1]]+[('y',5.175,12.9,13.8,0),('y',7.375,11.95,14.3,0)]
-    D+=[('y',7.375,7.85,8.8,-1)] if up else [('y',7.375,8.2,9.15,-1),('y',7.375,5.1,7.4,2),('x',7.975,3.9,4.8,1),('y',3.725,6.6,7.5,-1)]
-    F=[('x',22.2,q+a,q+a+2) for q in(.25,7.4,14.55,21.7)[:nb] for a in(1,4)]+[('x',14.625,q+2.7,q+5.2) for q in(7.4,14.55,21.7)[:nb-1]]+[('y',7.375,9.5,11.3) if up else ('y',7.375,9.7,11.2)]+[('x',4.125,1,2.9),('x',4.125,4.5,6.5)]+[('y',.125,a,b) for a,b in((5,6.9),(8.7,10.6),(12.3,13.7),(16,17.9),(19,20.9))]+[('y',(28.95 if nb==4 else 21.8)-.125,17,18.9)]
+    D=[('x',14.625,5.4,6.7,1)]+[('x',14.625,q+a,q+a+1.3,1) for q in(7.4,14.55,21.7)[:nb-1] for a in(.35,5.35)]+[('y',7.325,20.4,21.7,-1),('y',2.1,12.2,13.1,0),('y',5.175,12.2,13.2,0),('y',7.375,11.95,14.3,0)]
+    D+=[('y',7.375,7.7,9.0,-1),('y',7.375,9.95,11.25,-1)] if up else [('y',7.375,8.2,9.15,-1),('y',7.375,5.1,7.4,2),('x',7.975,3.9,4.8,1),('y',3.725,6.6,7.5,-1)]
+    F=[('x',22.2,q+a,q+a+2.6) for q in(.25,7.4,14.55,21.7)[:nb] for a in(.6,3.8)]+[('x',14.625,q+2.2,q+4.8) for q in(7.4,14.55,21.7)[:nb-1]]+([] if up else [('y',7.375,9.7,11.2)])+[('x',4.125,1,2.9),('x',4.125,4.5,6.5)]+[('y',.125,a,b) for a,b in((5,6.9),(8.7,10.6),(12.3,13.7),(16,17.9),(19,20.9))]+[('y',(28.95 if nb==4 else 21.8)-.125,17,18.9)]
     return D,F
 def plan(src,out,titre,sous,L,cotes,up=0,nb=4):
     im=Image.open(f'hd/{src}.png').convert('RGB');k0=im.width/34
@@ -54,11 +54,11 @@ def plan(src,out,titre,sous,L,cotes,up=0,nb=4):
     I.save(out,quality=92)
 C='7,00 × 7,33 m|51,3 m²';cx=lambda i:.5+3.75+7.15*i;O='../nouveau/'
 H=lambda n:{'h':[(.75+7.15*i,7.75+7.15*i,'7,00 m') for i in range(n)],'v':[(21.08,13.75,'7,33 m'),(13.5,3.25,'10,25 m')]}
-B0=[('Direction','12,4 m²',2.35,5.3),('Attente','12,6 m²',6.0,5.3),('Réunion','16,4 m²',3.0,9.7),('WC profs','7,8 m²',6.62,9.85),('Toilettes enfants','5 WC · 5 lavabos|13,4 m²',3.1,12.2),('Entrée','portail et portillon',11.6,1.4),('Cour de récréation','sol souple',21,4.2),('Galerie','2 m',11.2,12.5)]
+B0=[('Direction','12,4 m²',2.35,5.3),('Attente','12,6 m²',6.0,5.3),('Réunion','16,4 m²',3.0,9.7),('WC profs','7,8 m²',6.62,9.85),('Toilettes enfants','filles · garçons',3.1,12.2),('Entrée','portail et portillon',12.6,.95),('Rampe','8 %',10.8,3.95),('Cour de récréation','sol souple',21,4.2),('Galerie','2 m',11.2,12.5)]
 M=['Maternelle 1','Maternelle 2','Maternelle 3']
 if 'etage' in sys.argv:
     E=[('Escalier 1','1,50 m',13.5,8.6),('Escalier 2','1,40 m',28.3,8.0)]
-    plan('etage_pl0',O+'avec-etage-2-plan-rez-de-chaussee.jpg','Avec étage : plan du rez-de-chaussée','3 maternelles + 1re année · 104 à 120 élèves à ce niveau',[(n,C,cx(i),17.6) for i,n in enumerate(M+['1re année'])]+B0+E,H(4))
-    plan('etage_pl1',O+'avec-etage-4-plan-etage.jpg','Avec étage : plan du premier étage','2e à 6e année · 130 à 150 élèves à ce niveau',[(n,C,cx(i),17.6) for i,n in enumerate(['3e année','4e année','5e année','6e année'])]+[('2e année','7,00 × 7,33 m|51,3 m²',4.25,6.9),('Toilettes enfants','5 WC · 5 lavabos|13,4 m²',3.1,12.2),('Coursive','2 m',18.5,12.5),('Cour','en contrebas',21,4.2)]+E,H(4),1)
+    plan('etage_pl0',O+'avec-etage-2-plan-rez-de-chaussee.jpg','Avec étage : plan du rez-de-chaussée','3 maternelles + 1re année · 101 à 105 places à ce niveau',[(n,C,cx(i),17.6) for i,n in enumerate(M+['1re année'])]+B0+E,H(4))
+    plan('etage_pl1',O+'avec-etage-4-plan-etage.jpg','Avec étage : plan du premier étage','2e à 6e année · 130 à 150 places à ce niveau',[(n,C,cx(i),17.6) for i,n in enumerate(['3e année','4e année','5e année','6e année'])]+[('2e année','7,00 × 7,33 m|51,3 m²',4.25,6.9),('Toilettes enfants','filles · garçons',3.1,12.2),('Coursive','2 m',18.5,12.5),('Cour','en contrebas',21,4.2)]+E,H(4),1)
 if 'plain' in sys.argv:
-    plan('plain_pl0',O+'sans-etage-3-plan.jpg','Sans étage : plan','3 maternelles · 78 à 90 élèves',[(n,C,cx(i),17.6) for i,n in enumerate(M)]+B0+[('Préau couvert','environ 67 m²',26,17)],H(3),0,3)
+    plan('plain_pl0',O+'sans-etage-3-plan.jpg','Sans étage : plan','3 maternelles · 75 places',[(n,C,cx(i),17.6) for i,n in enumerate(M)]+B0+[('Préau couvert','environ 67 m²',26,17)],H(3),0,3)

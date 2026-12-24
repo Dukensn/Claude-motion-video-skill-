@@ -32,6 +32,4 @@ note=lambda x:f'<div class="note">{x}</div>'
 def ecrire(nom,titre,corps,page='A4;margin:15mm 16mm 17mm',css=''):
     open(os.path.join(OUT,nom+'.html'),'w').write(f'<!doctype html><html lang="fr"><meta charset="utf-8"><title>{titre}</title><style>@page{{size:{page}}}{CSS}{css}</style><body>{corps}</body></html>')
 fr=lambda x,d=0:f'{x:,.{d}f}'.replace(',',' ').replace('.',',')
-# ouverture des classes, version avec etage
-NIV=['Maternelle 1 (3 ans)','Maternelle 2 (4 ans)','Maternelle 3 (5 ans)','1re année','2e année','3e année','4e année','5e année','6e année']
-OUV=[1,1,1,1,2,3,4,5,6];CLASSES=[sum(o<=a for o in OUV) for a in range(1,7)]
+# 25 enfants par maternelle : consigne du ministere ; 26 a 30 par classe de fondamental : choix du projet

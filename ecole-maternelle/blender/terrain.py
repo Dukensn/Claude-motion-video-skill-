@@ -168,9 +168,13 @@ def lav(x,y,z,g,h=.55):
 for z,g in [(a+.012,n) for a,n in NV]:
     for i in range(5):
         x=.75+i*.88;wc(x,14.18,z,g)
-        if i:grp(g);box('bleu',x-.46,13.35,z+.12,x-.42,14.5,z+1.25)
-    for i in range(5):lav(.85+i*.7,11.93,z,g)
-    grp(g);box('inox',.6,11.735,z+.9,4.0,11.745,z+1.5)
+        if i in(1,3,4):grp(g);box('bleu',x-.46,13.35,z+.12,x-.42,14.5,z+1.6)
+        grp(g);u=max(x-.42,.27) if i!=2 else x-.32;v=x+.42 if i!=1 else x+.40   # portes des cabines
+        box('bleu' if i<2 else 'jaune',u,13.33,z+.12,v,13.36,z+1.6)
+    grp(g);box('bleu',4.71,13.35,z+.12,4.75,14.5,z+1.6)
+    for x in(.55,1.1,1.65):grp(g);box('blanc',x-.15,11.735,z+.3,x+.15,11.99,z+.85);box('bleu',x+.25,11.735,z+.3,x+.28,12.1,z+1.1)
+    for x in(2.5,3.15,3.8,4.45,5.75,6.4):lav(x,11.93,z,g)
+    grp(g);box('inox',2.3,11.735,z+.9,4.7,11.745,z+1.5);box('inox',5.5,11.735,z+.9,6.65,11.745,z+1.5)
 # direction, attente, reunion, wc profs
 z=.162;grp('rdc')
 def desk(x,y,l,w,g='rdc'):
