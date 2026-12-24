@@ -15,3 +15,11 @@ Le calculateur doit être recalculé (ouvert et enregistré avec Excel ou LibreO
 
 Les quantités viennent de la maquette 3D (`blender/`). Les règles, salaires et coûts cités viennent d'extraits
 de sources publiques, à confirmer auprès du ministère et de l'ingénieur.
+
+## Le site
+
+`site/pages.py` écrit les pages (accueil, plans, formulaire, calculateur, argent, école, construction, documents) ;
+`public/site.css`, `public/site.js` et `public/calcul.js` sont communs. Les réponses restent dans le navigateur
+(localStorage) et partent seulement quand la personne les envoie. `public/calcul.js` refait les calculs du fichier Excel :
+changer l'un oblige à changer l'autre. `site/photos.py` range les rendus de `blender/vues_a.py` dans `public/photos`.
+Après une modification des PDF ou du fichier Excel, copier `documents/finaux` dans `public/documents` et refaire le ZIP.

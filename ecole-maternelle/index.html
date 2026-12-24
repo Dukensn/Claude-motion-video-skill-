@@ -3,91 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Projet d'école, Léogâne</title>
-<meta name="description" content="Projet d'école sur un terrain de 660 m² à Léogâne : deux versions, avec et sans étage. Photos, plans et visite 3D.">
+<title>Projet d’école, Léogâne</title>
+<meta name="description" content="Plans, visite 3D, formulaire et calculateur du projet d’école sur un terrain de 660 m² à Léogâne.">
 <meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Projet d'école, Léogâne">
-<meta property="og:description" content="Deux versions, avec et sans étage. Photos, plans et visite 3D.">
+<meta property="og:title" content="Projet d’école, Léogâne">
+<meta property="og:description" content="Plans, visite 3D, formulaire et calculateur du projet d’école sur un terrain de 660 m² à Léogâne.">
 <meta property="og:image" content="https://ecole-maternelle-3d.vercel.app/photos/avec-etage-1-vue-exterieure.jpg">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<script>/* anciens liens */if(/[?&]v=(eco|complete)/.test(location.search))location.replace('/ancienne.html'+location.search)</script>
-<style>
-@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2) format('woff2');font-weight:400 800;font-display:swap}
-:root{color-scheme:light;--ink:#1d1a17;--gris:#5f5850;--bois:#9a5624;--trait:#e2dcd4}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif}
-main,header,footer{max-width:1080px;margin:auto;padding:0 20px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-top:22px;padding-bottom:18px}
-h1{margin:0;font-size:26px;line-height:1.1;font-weight:800}
-h1 span{display:block;font-size:16px;font-weight:400;color:var(--gris);margin-top:4px}
-.choix{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
-.choix button{font:600 16px Archivo,system-ui,sans-serif;min-height:46px;padding:0 18px;border:0;background:#fff;color:var(--ink);cursor:pointer}
-.choix button[aria-selected=true]{background:var(--ink);color:#fff}
-:focus-visible{outline:3px solid var(--bois);outline-offset:3px}
-section[hidden]{display:none}
-img{display:block;width:100%;height:auto;background:#eee9e2}
-.une{border-radius:12px;overflow:hidden}
-.fiche{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin:20px 0 44px}
-.fiche p{margin:0;max-width:34em}
-.fiche strong{display:block;font-size:22px;line-height:1.25;font-weight:800}
-.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;background:var(--bois);color:#fff;font-weight:600;text-decoration:none}
-figure{margin:0 0 44px}
-figure a{display:block;border-radius:12px;overflow:hidden}
-figcaption{margin-top:10px;font-weight:600}
-figcaption span{font-weight:400;color:var(--gris)}
-.deux{display:grid;gap:0 24px}
-@media(min-width:760px){.deux{grid-template-columns:1fr 1fr}h1{font-size:30px}}
-footer{border-top:1px solid var(--trait);padding-top:28px;padding-bottom:56px}
-footer h2{margin:0 0 14px;font-size:22px;font-weight:800}
-footer div{display:flex;flex-wrap:wrap;gap:12px}
-.clair{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-footer p{margin:22px 0 0;color:var(--gris);font-size:15px;max-width:60ch}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<script>/* anciens liens */if(/[?&]v=(eco|complete)/.test(location.search))location.replace('/ancienne.html'+location.search);if(location.hash=='#sans-etage'||location.hash=='#avec-etage')location.replace('/plans.html'+location.hash)</script>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
-<header>
-<h1>Projet d’école<span>Léogâne, terrain de 30 × 22 m (660 m²)</span></h1>
-<div class="choix" role="tablist" aria-label="Version"><button role="tab" id="t-avec" aria-controls="avec-etage" aria-selected="true">Avec étage</button><button role="tab" id="t-sans" aria-controls="sans-etage" aria-selected="false">Sans étage</button></div>
-</header>
+<header class="haut"><div><a class="nom" href="/">Projet d’école</a><button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Pages"><a href="/" aria-current=page>Accueil</a><a href="/plans.html" class=bleu>Plans</a><a href="/visite/index.html" class=vert>Visite 3D</a><a href="/formulaire.html" class=rouge>Formulaire</a><a href="/calculateur.html" class=jaune>Calculateur</a><a href="/argent.html" class=jaune>Argent</a><a href="/ecole.html" class=vert>École</a><a href="/construction.html" class=bois>Construction</a><a href="/documents.html">Documents</a></nav></div></header>
 <main>
-<section id="avec-etage" role="tabpanel" aria-labelledby="t-avec">
-<a class="une" href="/photos/avec-etage-1-vue-exterieure.jpg"><img class="une" src="/photos/avec-etage-1-vue-exterieure.jpg" width="1881" height="1058" alt="Vue extérieure de l’école à étage, avec la cour et les deux escaliers"></a>
-<div class="fiche"><p><strong>9 classes, 231 à 255 places</strong>3 classes de maternelle et les 6 années fondamentales. Deux escaliers.</p><a class="bouton" href="/visite/index.html">Visiter en 3D</a></div>
-<div class="deux">
-<figure><a href="/photos/avec-etage-2-plan-rez-de-chaussee.jpg"><img loading="lazy" src="/photos/avec-etage-2-plan-rez-de-chaussee.jpg" width="1991" height="1662" alt="Plan du rez-de-chaussée avec les cotes"></a><figcaption>Plan du rez-de-chaussée</figcaption></figure>
-<figure><a href="/photos/avec-etage-4-plan-etage.jpg"><img loading="lazy" src="/photos/avec-etage-4-plan-etage.jpg" width="1991" height="1662" alt="Plan du premier étage avec les cotes"></a><figcaption>Plan de l’étage</figcaption></figure>
-<figure><a href="/photos/avec-etage-3-coupe-3D-rez-de-chaussee.jpg"><img loading="lazy" src="/photos/avec-etage-3-coupe-3D-rez-de-chaussee.jpg" width="1921" height="1191" alt="Rez-de-chaussée ouvert, avec le nom des salles"></a><figcaption>Rez-de-chaussée ouvert</figcaption></figure>
-<figure><a href="/photos/avec-etage-5-coupe-3D-etage.jpg"><img loading="lazy" src="/photos/avec-etage-5-coupe-3D-etage.jpg" width="1921" height="1191" alt="Étage ouvert, avec le nom des salles"></a><figcaption>Étage ouvert</figcaption></figure>
-<figure><a href="/photos/avec-etage-6-galerie.jpg"><img loading="lazy" src="/photos/avec-etage-6-galerie.jpg" width="1612" height="907" alt="Galerie du rez-de-chaussée"></a><figcaption>Galerie <span>et porte des WC des professeurs</span></figcaption></figure>
-<figure><a href="/photos/avec-etage-7-deuxieme-escalier.jpg"><img loading="lazy" src="/photos/avec-etage-7-deuxieme-escalier.jpg" width="1612" height="907" alt="Deuxième escalier au bout de la coursive"></a><figcaption>Deuxième escalier</figcaption></figure>
-<figure><a href="/photos/avec-etage-8-coursive.jpg"><img loading="lazy" src="/photos/avec-etage-8-coursive.jpg" width="1612" height="907" alt="Coursive de l’étage"></a><figcaption>Coursive de l’étage</figcaption></figure>
-<figure><a href="/photos/avec-etage-9-classe.jpg"><img loading="lazy" src="/photos/avec-etage-9-classe.jpg" width="1612" height="907" alt="Intérieur d’une classe"></a><figcaption>Une classe <span>51,3 m², 2 portes de 1,20 m</span></figcaption></figure>
-</div>
-</section>
-<section id="sans-etage" role="tabpanel" aria-labelledby="t-sans" hidden>
-<a class="une" href="/photos/sans-etage-1-vue-exterieure.jpg"><img class="une" src="/photos/sans-etage-1-vue-exterieure.jpg" width="1881" height="1058" alt="Vue extérieure de l’école sans étage, avec le préau et la cour"></a>
-<div class="fiche"><p><strong>3 classes, 75 places</strong>La maternelle seule, avec un préau couvert de 67 m².</p><a class="bouton" href="/visite/index.html?v=plain">Visiter en 3D</a></div>
-<div class="deux">
-<figure><a href="/photos/sans-etage-2-plan.jpg"><img loading="lazy" src="/photos/sans-etage-2-plan.jpg" width="1991" height="1662" alt="Plan de l’école sans étage avec les cotes"></a><figcaption>Plan</figcaption></figure>
-<figure><a href="/photos/sans-etage-3-coupe-3D.jpg"><img loading="lazy" src="/photos/sans-etage-3-coupe-3D.jpg" width="1921" height="1191" alt="École ouverte, avec le nom des salles"></a><figcaption>École ouverte</figcaption></figure>
-<figure><a href="/photos/sans-etage-4-preau.jpg"><img loading="lazy" src="/photos/sans-etage-4-preau.jpg" width="1612" height="907" alt="Préau couvert"></a><figcaption>Préau <span>jeux à l’ombre et repas</span></figcaption></figure>
-<figure><a href="/photos/sans-etage-5-cour.jpg"><img loading="lazy" src="/photos/sans-etage-5-cour.jpg" width="1612" height="907" alt="Cour de récréation"></a><figcaption>Cour de récréation</figcaption></figure>
-<figure><a href="/photos/sans-etage-6-classe.jpg"><img loading="lazy" src="/photos/sans-etage-6-classe.jpg" width="1612" height="907" alt="Intérieur d’une classe"></a><figcaption>Une classe <span>51,3 m², 2 portes de 1,20 m</span></figcaption></figure>
-</div>
-</section>
+<h1>Projet d’école à Léogâne</h1>
+<p class="chapo">Une école claire et solide, en forme de L autour d’une cour. Regardez les plans, visitez l’école en 3D, puis donnez votre avis.</p>
+<img class="une" src="/photos/avec-etage-1-vue-exterieure.jpg" width="1881" height="1058" fetchpriority="high" alt="Vue de l’école à étage, avec la cour de jeux et les deux escaliers">
+<h2>Que voulez-vous faire ?</h2>
+<nav class="tuiles" aria-label="Que voulez-vous faire ?">
+<a class="bleu" href="/plans.html"><b>Voir les plans</b><span>Chaque niveau, l’extérieur, la cour et les salles</span></a>
+<a class="vert" href="/visite/index.html"><b>Visiter en 3D</b><span>Marcher dans l’école avec le doigt</span></a>
+<a class="rouge" href="/formulaire.html"><b>Donner votre avis</b><span>Un formulaire simple à remplir ici</span></a>
+<a class="jaune" href="/calculateur.html"><b>Calculer l’argent</b><span>Écrivez vos prix, les calculs se font seuls</span></a>
+<a class="jaune" href="/argent.html"><b>Planifier l’argent</b><span>Étapes, devis, prêt, règles sur les frais</span></a>
+<a class="vert" href="/ecole.html"><b>Planifier l’école</b><span>Classes, équipe, horaires, autorisations</span></a>
+<a class="bois" href="/construction.html"><b>Préparer la construction</b><span>Pièces, règles, ingénieur, quantités</span></a>
+<a class="" href="/documents.html"><b>Télécharger</b><span>Tous les documents et toutes les photos</span></a>
+</nav>
+<h2>Deux versions possibles</h2>
+<div class="deux"><a class="version" href="/plans.html#avec-etage"><img loading="lazy" src="/photos/avec-etage-1-vue-exterieure.jpg" width="1881" height="1058" alt="École avec étage"><b>Avec étage</b>9 classes, 231 à 255 places. De la maternelle à la 6e année.</a>
+<a class="version" href="/plans.html#sans-etage"><img loading="lazy" src="/photos/sans-etage-1-vue-exterieure.jpg" width="1881" height="1058" alt="École sans étage"><b>Sans étage</b>3 classes, 75 places. La maternelle, avec un préau couvert.</a></div>
+
 </main>
-<footer>
-<h2>Télécharger</h2>
-<div><a class="bouton" href="/presentation-projet-ecole.pdf" download>Présentation (PDF)</a><a class="bouton clair" href="/photos-projet-ecole.zip" download>Toutes les photos (ZIP)</a></div>
-<p>Images de synthèse. Les plans et la structure doivent être validés par un ingénieur avant les travaux.</p>
-</footer>
-<script>
-const T=[['t-avec','avec-etage'],['t-sans','sans-etage']];
-function voir(id){T.forEach(([b,s])=>{const o=s===id;document.getElementById(s).hidden=!o;const t=document.getElementById(b);t.setAttribute('aria-selected',o);t.tabIndex=o?0:-1})}
-T.forEach(([b,s],i)=>{const t=document.getElementById(b);t.onclick=()=>{voir(s);history.replaceState(null,'','#'+s)};t.onkeydown=e=>{if(e.key.startsWith('Arrow')){const n=document.getElementById(T[1-i][0]);n.click();n.focus()}}});
-const lire=()=>voir(location.hash==='#sans-etage'?'sans-etage':'avec-etage');lire();addEventListener('hashchange',()=>{lire();scrollTo(0,0)});
-</script>
+<footer class="bas-page"><p>Projet d’école à Léogâne, terrain de 30 × 22 m (660 m²). Images de synthèse : un ingénieur doit vérifier les plans et la structure avant les travaux.</p></footer>
+<script src="/site.js"></script>
 </body>
 </html>
