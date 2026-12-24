@@ -49,10 +49,10 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:6px 0;border
 <footer><div class="modes" id="modes"></div><div class="lieux" id="lieux"></div></footer>
 <div id="noir"></div>
 <dialog id="d"><h2>Combien d’élèves ?</h2>
-<p style="margin:0">Chaque classe fait 7,33 × 7,00 m, soit 51,3 m². Elles sont toutes identiques.</p>
+<p style="margin:0">Chaque classe fait 7,33 × 7,00 m, soit 51,3 m². Le ministère demande 25 enfants au plus en maternelle.</p>
 <label for="nc">Classes ouvertes : <span id="ncv"></span></label><input type="range" id="nc" min="1" max="9" value="9">
-<label for="ne">Élèves par classe : <span id="nev"></span></label><input type="range" id="ne" min="20" max="30" value="26">
-<div class="res"><div><b id="tot"></b>élèves au total</div><div><b id="mpe"></b>m² par élève</div></div>
+<label for="ne">Élèves par classe de 1re à 6e année : <span id="nev"></span></label><input type="range" id="ne" min="20" max="30" value="26">
+<div class="res"><div><b id="tot"></b>élèves au total</div><div><b id="mpe"></b>m² de terrain par élève</div></div>
 <p id="libre" style="margin:0 0 12px"></p>
 <table><tbody id="surf"></tbody></table>
 <button id="ferme">Fermer</button></dialog>
@@ -154,7 +154,7 @@ function marche(dt){const f=(tch.ArrowUp||tch.KeyW||tch.KeyZ?1:0)-(tch.ArrowDown
  ray.set(cam.position,bas);ray.far=4;const h=ray.intersectObjects(touche,false).find(h=>h.face.normal.y>.6);if(h)cam.position.y+=(h.point.y+1.5-cam.position.y)*Math.min(1,dt*9)}
 const dedans=p=>{const x=p.x+14.5,y=12-p.z,E=ver=='etage';if(!E&&p.y>3.4)return false;return p.y<6.8&&((x>.2&&x<7.3&&y>4.2&&y<21.8)||(x>.2&&x<(E?28.8:21.7)&&y>14.7&&y<22.1))};
 // calcul
-function calc(){const c=+$('nc').value,e=+$('ne').value;$('ncv').textContent=c;$('nev').textContent=e;$('tot').textContent=c*e;$('mpe').textContent=(51.3/e).toFixed(2).replace('.',',');const r=VERS[ver].max-c;$('libre').textContent=ver=='plain'?(r?(r==1?'Une salle reste libre.':r+' salles restent libres.'):'Les 3 classes de maternelle. Les 6 années fondamentales demandent l’étage.'):r?(r==1?'Une salle reste libre':r+' salles restent libres')+' pour la sieste, la cantine ou une future classe.':'3 classes de maternelle + 6 années fondamentales.'}
+function calc(){const c=+$('nc').value,e=+$('ne').value;$('ncv').textContent=c;$('nev').textContent=e;$('ne').style.display=$('ne').previousElementSibling.style.display=ver=='plain'?'none':'';const n=Math.min(c,3)*25+Math.max(0,c-3)*e;$('tot').textContent=n;$('mpe').textContent=(660/n).toFixed(1).replace('.',',');const r=VERS[ver].max-c;$('libre').textContent=ver=='plain'?(r?(r==1?'Une salle reste libre.':r+' salles restent libres.'):'Les 3 classes de maternelle. Les 6 années fondamentales demandent l’étage.'):(r?(r==1?'Une salle reste libre':r+' salles restent libres'):'3 classes de maternelle et 6 années fondamentales')+(n>153?'. Au-delà de 153 élèves (4,3 m² de terrain chacun), il faut l’accord du ministère.':'.')}
 $('nc').oninput=$('ne').oninput=calc;$('calc').onclick=()=>$('d').showModal();$('ferme').onclick=()=>$('d').close();$('d').onclick=e=>{if(e.target==$('d'))$('d').close()};
 let lar=1,hau=1;function taille(){lar=innerWidth;hau=innerHeight-document.querySelector('footer').offsetHeight;cv.style.height=hau+'px';rendu.setSize(lar,hau,false);cam.aspect=lar/hau;cam.updateProjectionMatrix()}addEventListener('resize',taille);
 let av=performance.now(),expo=1;const EXT=1.45,INT=1.5,v3=new T.Vector3();
