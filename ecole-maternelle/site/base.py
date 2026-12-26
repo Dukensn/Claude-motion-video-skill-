@@ -1,7 +1,7 @@
 """Outils communs aux pages du site : menu, tableaux, champs. Voir pages.py."""
 import os,re,html,unicodedata
 ICI=os.path.dirname(os.path.abspath(__file__));RAC=os.path.join(ICI,'..');PUB=os.path.join(RAC,'public')
-MENU=[('/','Accueil',''),('/plans.html','Plans','bleu'),('/visite/index.html','Visite 3D','vert'),('/formulaire.html','Formulaire','rouge'),('/calculateur.html','Calculateur','jaune'),('/argent.html','Argent','jaune'),('/ecole.html','École','vert'),('/construction.html','Construction','bois'),('/documents.html','Documents','')]
+MENU=[('/','Accueil',''),('/plans.html','Plans','bleu'),('/visite/index.html','Visite 3D','vert'),('/formulaire.html','Formulaire','rouge'),('/calculateur.html','Calculateur','jaune'),('/estimation.html','Coût','jaune'),('/financer.html','Financer','jaune'),('/argent.html','Argent','jaune'),('/ecole.html','École','vert'),('/construction.html','Construction','bois'),('/documents.html','Documents','')]
 esc=lambda x:html.escape(re.sub('<[^>]+>','',x),quote=True)
 slug=lambda x:re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFD',re.sub('<[^>]+>','',x).lower()).encode('ascii','ignore').decode()).strip('-')[:40]
 def page(url,titre,desc,corps,suite=None,etroit=True,js=(),tete=''):

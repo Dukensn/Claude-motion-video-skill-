@@ -13,6 +13,8 @@ page('/','Projet d’école, Léogâne','Plans, visite 3D, formulaire et calcula
 {tu('/plans.html','bleu','Voir les plans','Chaque niveau, l’extérieur, la cour et les salles')}
 {tu('/visite/index.html','vert','Visiter en 3D','Marcher dans l’école avec le doigt')}
 {tu('/formulaire.html','rouge','Donner votre avis','Un formulaire simple à remplir ici')}
+{tu('/estimation.html','jaune','Combien ça coûte ?','Une estimation, avec les matériaux et les ouvriers')}
+{tu('/financer.html','jaune','Trouver l’argent','Épargne, caisses de Léogâne, dons, prêt')}
 {tu('/calculateur.html','jaune','Calculer l’argent','Écrivez vos prix, les calculs se font seuls')}
 {tu('/argent.html','jaune','Planifier l’argent','Étapes, devis, prêt, règles sur les frais')}
 {tu('/ecole.html','vert','Planifier l’école','Classes, équipe, horaires, autorisations')}
@@ -129,7 +131,7 @@ sec('Qui fait quoi')
 b+=bloc('Qui fait quoi ?',vide(['Action','Qui ?','Pour quand ?'],['Demander deux devis avec les mêmes quantités','Demander à la DDE combien d’élèves elle accepte','Relever les prix des écoles voisines','','']))
 page('/argent.html','Planifier l’argent · Projet d’école, Léogâne','Étapes, devis, règles sur les frais, prêt et cas difficiles.',f'''<h1>Planifier l’argent</h1>
 <p class="chapo">Les nombres vont dans le calculateur. Ici, on prend les décisions.</p>
-<p class="rang"><a class="bouton jaune" href="/calculateur.html">Ouvrir le calculateur</a><a class="bouton clair" href="{DOC}2-Planification-financiere.pdf" download>Version papier (PDF)</a></p>
+<p class="rang"><a class="bouton jaune" href="/calculateur.html">Ouvrir le calculateur</a><a class="bouton clair" href="/estimation.html">Combien ça coûte ?</a><a class="bouton clair" href="/financer.html">Trouver l’argent</a><a class="bouton clair" href="{DOC}2-Planification-financiere.pdf" download>Version papier (PDF)</a></p>
 <p class="gris">Touchez un titre pour l’ouvrir. Tout ce que vous écrivez se garde sur cet appareil.</p>'''+form('argent','Projet d’école : planification financière',b)+envoi()+'<p class="petit" style="margin-top:28px">Repères lus dans des résumés, à confirmer : coût par classe, BID, « 10 Years School Construction in Haiti », 2021 (publications.iadb.org) ; loi sur les frais scolaires (radiotelevision2000.com, vantbefinfo.com).</p>',('/ecole.html','Planifier l’école'))
 # ================================================================ ecole
 b='';sec('Les classes, année par année')
@@ -189,7 +191,8 @@ def d(f,titre,txt,lire=None):
 page('/documents.html','Documents · Projet d’école, Léogâne','Tous les documents du projet d’école à télécharger.',f'''<h1>Documents</h1>
 <p class="chapo">À garder, à imprimer ou à envoyer.</p>
 <p class="rang"><a class="bouton" href="{DOC}Documents-projet-ecole.zip" download>Tout télécharger (ZIP, {po(DOC+'Documents-projet-ecole.zip')})</a></p>
-<ul class="docs">{d(DOC+'0-Presentation-et-formulaire.pdf','Présentation et formulaire','Le projet en une page, puis onze questions.','/formulaire.html')}{d(DOC+'1-Dossier-du-projet.pdf','Dossier du projet','Plans, pièces, règles, quantités, questions pour l’ingénieur.','/construction.html')}{d(DOC+'2-Planification-financiere.pdf','Planification financière','Les tableaux de l’argent, à remplir à la main.','/argent.html')}{d(DOC+'2-Calculateur-financier.xlsx','Calculateur','Le même calcul, pour l’ordinateur.','/calculateur.html')}{d(DOC+'3-Planification-scolaire.pdf','Planification scolaire','Classes, équipe, horaires, autorisations.','/ecole.html')}{d('/presentation-projet-ecole.pdf','Présentation en images','Les deux versions, une image par page.')}{d('/photos-projet-ecole.zip','Toutes les photos','Les plans et les vues, bien nommés.')}</ul>
+<ul class="docs">{d(DOC+'0-Presentation-et-formulaire.pdf','Présentation et formulaire','Le projet en une page, puis onze questions.','/formulaire.html')}{d(DOC+'1-Dossier-du-projet.pdf','Dossier du projet','Plans, pièces, règles, quantités, questions pour l’ingénieur.','/construction.html')}{d(DOC+'2-Planification-financiere.pdf','Planification financière','Les tableaux de l’argent, à remplir à la main.','/argent.html')}{d(DOC+'2-Calculateur-financier.xlsx','Calculateur','Le même calcul, pour l’ordinateur.','/calculateur.html')}{d(DOC+'8-Cout-et-financement.pdf','Coût et financement','L’estimation du coût et les moyens de trouver l’argent.','/estimation.html')}{d(DOC+'8-Estimation-du-cout.xlsx','Estimation Excel','Changez un prix, le total change.','/estimation.html')}{d(DOC+'3-Planification-scolaire.pdf','Planification scolaire','Classes, équipe, horaires, autorisations.','/ecole.html')}{d('/presentation-projet-ecole.pdf','Présentation en images','Les deux versions, une image par page.')}{d('/photos-projet-ecole.zip','Toutes les photos','Les plans et les vues, bien nommés.')}</ul>
 <h2>Pour une réunion</h2>
 <ul class="docs">{d(DOC+'4-Seance-de-2-heures.pdf','Séance de 2 heures','Pour décider ensemble en un rendez-vous.')}{d(DOC+'7-Cahier-des-15-axes.pdf','Cahier complet','Les 15 sujets du projet, à remplir en plusieurs fois.')}</ul>''',('/plans.html','Voir les plans'))
 print('pages ecrites')
+import cout_pages

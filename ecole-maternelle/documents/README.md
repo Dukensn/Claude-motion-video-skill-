@@ -23,3 +23,7 @@ de sources publiques, à confirmer auprès du ministère et de l'ingénieur.
 (localStorage) et partent seulement quand la personne les envoie. `public/calcul.js` refait les calculs du fichier Excel :
 changer l'un oblige à changer l'autre. `site/photos.py` range les rendus de `blender/vues_a.py` dans `public/photos`.
 Après une modification des PDF ou du fichier Excel, copier `documents/finaux` dans `public/documents` et refaire le ZIP.
+
+## Coût et financement
+
+`cout.py` contient les prix, les quantités et les recettes de calcul. `finance_texte.py` contient les textes et les sources. Le PDF (`cout_financement.py`), le fichier Excel (`estimation_excel.py`) et les pages `estimation.html` et `financer.html` (`site/cout_pages.py`, `public/cout.js`) utilisent les mêmes données : changer un prix dans `cout.py`, puis tout régénérer.
